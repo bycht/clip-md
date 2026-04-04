@@ -23,13 +23,13 @@
 - [x] 编写单元测试：覆盖典型 MD 文本、纯代码、普通文本、边界情况
 
 ### clipboard_monitor.py — 剪贴板监听
-- [ ] 连接 QClipboard.dataChanged 信号
-- [ ] 读取 CF_UNICODETEXT 纯文本格式
-- [ ] 内容 diff 去重（与上次内容比对）
-- [ ] fallback：QTimer 500ms 轮询 + win32clipboard
-- [ ] 智能抑制：GetForegroundWindow() 获取前台进程名，命中白名单时跳过
-- [ ] 根据当前 mode 决定是否 emit content_detected 信号
-- [ ] 剪贴板读取 try/except，被锁时静默跳过
+- [x] 连接 QClipboard.dataChanged 信号
+- [x] 读取 CF_UNICODETEXT 纯文本格式
+- [x] 内容 diff 去重（与上次内容比对）
+- [x] fallback：QTimer 500ms 轮询 + win32clipboard
+- [x] 智能抑制：GetForegroundWindow() 获取前台进程名，命中白名单时跳过
+- [x] 根据当前 mode 决定是否 emit content_detected 信号
+- [x] 剪贴板读取 try/except，被锁时静默跳过
 
 ### file_saver.py — 文件保存
 - [ ] 文件名生成：YYYY-MM-DD_前10字.md/.txt
