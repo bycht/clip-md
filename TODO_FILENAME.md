@@ -76,7 +76,7 @@
 - [x] 预热失败不崩溃（warmup 内部已处理）
 
 ### requirements.txt（修改）
-- [ ] 添加 jieba 依赖
+- [x] 添加 jieba 依赖
 
 ---
 

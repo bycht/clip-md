@@ -11,7 +11,7 @@ import keyboard
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication, QFileDialog, QMenu, QSystemTrayIcon
 
-from file_saver import extract_title
+from filename_generator import generate_filename
 from signal_bus import get_signal_bus
 
 logger = logging.getLogger(__name__)
@@ -146,7 +146,7 @@ class TrayManager:
             action.setEnabled(False)
             return
         for text in self._unsaved_queue:
-            title = extract_title(text)
+            title = generate_filename(text).removesuffix(".md")
             action = self._unsaved_menu.addAction(
                 title,
                 lambda checked=False, t=text: self._save_from_queue(t),
