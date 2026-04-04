@@ -88,13 +88,13 @@
 ## Phase 4：集成
 
 ### main.py — 主入口
-- [ ] 单实例守护：QSharedMemory 或命名 Mutex
-- [ ] 高 DPI 适配设置
-- [ ] 创建 QApplication（无主窗口）
-- [ ] 实例化所有模块
-- [ ] 连接信号总线：clipboard_monitor → markdown_detector → bubble → file_saver → tray
-- [ ] 首次启动检测（无 config.json）→ 弹出 welcome_dialog
-- [ ] 日志初始化：RotatingFileHandler，%APPDATA%/ClipMD/clipmd.log，1MB × 2
+- [x] 单实例守护：QSharedMemory 或命名 Mutex
+- [x] 高 DPI 适配设置
+- [x] 创建 QApplication（无主窗口）
+- [x] 实例化所有模块
+- [x] 连接信号总线：clipboard_monitor → markdown_detector → bubble → file_saver → tray
+- [x] 首次启动检测（无 config.json）→ 弹出 welcome_dialog
+- [x] 日志初始化：RotatingFileHandler，%APPDATA%/ClipMD/clipmd.log，1MB × 2
 
 ### assets/
 - [ ] 设计托盘图标 icon.ico（MD 字样，16×16 + 32×32，现代简约风格）
