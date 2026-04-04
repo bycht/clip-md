@@ -3,9 +3,13 @@
 
 import sys
 from pathlib import Path
+from PyInstaller.utils.hooks import collect_data_files
 
 block_cipher = None
 project_dir = Path(SPECPATH)
+
+# jieba 词典数据文件
+jieba_datas = collect_data_files('jieba')
 
 a = Analysis(
     ['main.py'],
@@ -13,12 +17,13 @@ a = Analysis(
     binaries=[],
     datas=[
         (str(project_dir / 'assets' / '*.ico'), 'assets'),
-    ],
+    ] + jieba_datas,
     hiddenimports=[
         'keyboard',
         'win32clipboard',
         'win32api',
         'win32con',
+        'jieba',
     ],
     hookspath=[],
     hooksconfig={},
