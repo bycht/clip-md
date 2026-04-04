@@ -85,6 +85,11 @@ def main() -> None:
         tray_guide = TrayGuide()
         QTimer.singleShot(300, tray_guide.show_guide)
 
+    # 预热 jieba 分词词典（子线程，不阻塞 UI）
+    import threading
+    from keyword_extractor import warmup as _ke_warmup
+    threading.Thread(target=_ke_warmup, daemon=True).start()
+
     # 实例化所有模块（信号连接在各模块构造函数中完成）
     from bubble_widget import BubbleWidget
     from clipboard_monitor import ClipboardMonitor

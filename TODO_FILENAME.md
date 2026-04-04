@@ -72,8 +72,8 @@
 - [x] file_saver 只负责：拿文件名 → 解决重复 → 写入文件 → emit 信号
 
 ### main.py（修改）
-- [ ] 启动时在子线程中调用 **keyword_extractor.warmup()**（不直接 import jieba）
-- [ ] 预热失败不崩溃（warmup 内部已处理）
+- [x] 启动时在子线程中调用 **keyword_extractor.warmup()**（不直接 import jieba）
+- [x] 预热失败不崩溃（warmup 内部已处理）
 
 ### requirements.txt（修改）
 - [ ] 添加 jieba 依赖
