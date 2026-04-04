@@ -18,9 +18,18 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+import sys
+
 SIZES = [16, 24, 32, 48]
 OUTPUT_DIR = Path(__file__).parent / "assets"
-FONT_PATH = "C:/Windows/Fonts/consola.ttf"  # Consolas 等宽字体
+
+# 跨平台字体查找：Consolas(Windows) → Menlo(macOS) → 默认
+_FONT_CANDIDATES = [
+    "C:/Windows/Fonts/consola.ttf",          # Windows Consolas
+    "/System/Library/Fonts/Menlo.ttc",        # macOS Menlo
+    "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",  # Linux DejaVu
+]
+FONT_PATH = next((p for p in _FONT_CANDIDATES if Path(p).exists()), None)
 
 
 def draw_badge(size: int, color: tuple[int, int, int, int]) -> Image.Image:
@@ -46,7 +55,7 @@ def draw_badge(size: int, color: tuple[int, int, int, int]) -> Image.Image:
     # 字号：填满矩形内部约 55% 高度
     font_size = round(s * 0.42)
     try:
-        font = ImageFont.truetype(FONT_PATH, font_size)
+        font = ImageFont.truetype(FONT_PATH, font_size) if FONT_PATH else ImageFont.load_default()
     except Exception:
         font = ImageFont.load_default()
 

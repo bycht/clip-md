@@ -1,4 +1,4 @@
-"""配置管理 - 读写 %APPDATA%/ClipMD/config.json，原子写入"""
+"""配置管理 - 读写配置文件，原子写入（跨平台）"""
 
 import json
 import logging
@@ -7,17 +7,18 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from platform_utils import get_config_dir, get_default_save_dir
 from signal_bus import get_signal_bus
 
 logger = logging.getLogger(__name__)
 
 # 配置文件目录和路径
-CONFIG_DIR: Path = Path(os.environ.get("APPDATA", "")) / "ClipMD"
+CONFIG_DIR: Path = get_config_dir()
 CONFIG_PATH: Path = CONFIG_DIR / "config.json"
 
 # 默认配置
 DEFAULT_CONFIG: dict[str, Any] = {
-    "save_path": str(Path.home() / "Documents" / "ClipMD"),
+    "save_path": str(get_default_save_dir()),
     "auto_start": False,
     "paused": False,
     "bubble_timeout_sec": 3,

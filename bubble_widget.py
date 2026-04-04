@@ -1,7 +1,6 @@
 """鼠标旁气泡 - 极简图标按钮，淡入淡出，不抢焦点"""
 
 import logging
-import os
 from enum import Enum, auto
 
 from PyQt6.QtCore import (
@@ -283,11 +282,9 @@ class BubbleWidget(QWidget):
                 logger.info("点击保存，立即显示成功状态")
             elif self._state == _State.SUCCESS and self._saved_path:
                 # 成功状态再次点击：打开文件
-                try:
-                    os.startfile(self._saved_path)
-                    logger.info("打开文件: %s", self._saved_path)
-                except Exception as e:
-                    logger.error("打开文件失败: %s", e)
+                from platform_utils import open_file
+                open_file(self._saved_path)
+                logger.info("打开文件: %s", self._saved_path)
         elif event.button() == Qt.MouseButton.RightButton:
             # 右键立即消失
             self._close_immediately()

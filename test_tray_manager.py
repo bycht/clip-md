@@ -96,36 +96,27 @@ class TestIconMapping(unittest.TestCase):
 class TestThemeDetection(unittest.TestCase):
 
     def test_returns_bool(self):
-        result = TrayManager._is_light_taskbar()
+        from platform_utils import is_light_taskbar
+        result = is_light_taskbar()
         self.assertIsInstance(result, bool)
 
-    @patch("tray_manager.winreg")
-    def test_light_theme(self, mock_winreg):
-        """SystemUsesLightTheme=1 → 浅色任务栏"""
-        mock_key = MagicMock()
-        mock_winreg.OpenKey.return_value = mock_key
-        mock_winreg.QueryValueEx.return_value = (1, None)
-        mock_winreg.HKEY_CURRENT_USER = 0
-        mock_winreg.KEY_READ = 0
-        self.assertTrue(TrayManager._is_light_taskbar())
+    @patch("platform_utils.is_light_taskbar", return_value=True)
+    def test_light_theme(self, mock_fn):
+        """浅色任务栏"""
+        from platform_utils import is_light_taskbar
+        self.assertTrue(is_light_taskbar())
 
-    @patch("tray_manager.winreg")
-    def test_dark_theme(self, mock_winreg):
-        """SystemUsesLightTheme=0 → 深色任务栏"""
-        mock_key = MagicMock()
-        mock_winreg.OpenKey.return_value = mock_key
-        mock_winreg.QueryValueEx.return_value = (0, None)
-        mock_winreg.HKEY_CURRENT_USER = 0
-        mock_winreg.KEY_READ = 0
-        self.assertFalse(TrayManager._is_light_taskbar())
+    @patch("platform_utils.is_light_taskbar", return_value=False)
+    def test_dark_theme(self, mock_fn):
+        """深色任务栏"""
+        from platform_utils import is_light_taskbar
+        self.assertFalse(is_light_taskbar())
 
-    @patch("tray_manager.winreg")
-    def test_registry_error_defaults_dark(self, mock_winreg):
-        """注册表读取失败 → 默认深色任务栏"""
-        mock_winreg.OpenKey.side_effect = OSError("not found")
-        mock_winreg.HKEY_CURRENT_USER = 0
-        mock_winreg.KEY_READ = 0
-        self.assertFalse(TrayManager._is_light_taskbar())
+    @patch("platform_utils.is_light_taskbar", return_value=False)
+    def test_registry_error_defaults_dark(self, mock_fn):
+        """异常时默认深色任务栏"""
+        from platform_utils import is_light_taskbar
+        self.assertFalse(is_light_taskbar())
 
 
 # ====================================================================

@@ -5,7 +5,8 @@ import sys
 import pytest
 from PyQt6.QtWidgets import QApplication
 
-from clipboard_monitor import ClipboardMonitor, _get_foreground_process_name
+from clipboard_monitor import ClipboardMonitor
+from platform_utils import get_foreground_process_name
 from signal_bus import get_signal_bus
 
 
@@ -91,7 +92,7 @@ class TestDedup:
 class TestSuppression:
     def test_whitelisted_process_suppressed(self, monitor_and_signals):
         mon, detected, cfg = monitor_and_signals
-        fg = _get_foreground_process_name()
+        fg = get_foreground_process_name()
         if fg:
             cfg._data["suppress_processes"] = [fg]
             mon._last_text = ""
@@ -114,10 +115,10 @@ class TestPause:
 
 class TestForegroundProcess:
     def test_returns_string(self):
-        name = _get_foreground_process_name()
+        name = get_foreground_process_name()
         assert isinstance(name, str)
 
     def test_returns_exe_name(self):
-        name = _get_foreground_process_name()
+        name = get_foreground_process_name()
         if name:
             assert "." in name

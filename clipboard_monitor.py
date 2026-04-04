@@ -1,52 +1,14 @@
-"""剪贴板监听 - QClipboard.dataChanged 事件驱动 + fallback 轮询 + 智能抑制"""
+"""剪贴板监听 - QClipboard.dataChanged 事件驱动 + fallback 轮询 + 智能抑制（跨平台）"""
 
-import ctypes
-import ctypes.wintypes
 import logging
 
 from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import QApplication
 
+from platform_utils import get_foreground_process_name
 from signal_bus import get_signal_bus
 
 logger = logging.getLogger(__name__)
-
-# --- Windows API 声明 ---
-
-user32 = ctypes.windll.user32
-kernel32 = ctypes.windll.kernel32
-psapi = ctypes.windll.psapi
-
-
-def _get_foreground_process_name() -> str:
-    """获取当前前台窗口的进程名（如 Code.exe），失败时返回空字符串"""
-    try:
-        hwnd = user32.GetForegroundWindow()
-        if not hwnd:
-            return ""
-        pid = ctypes.wintypes.DWORD()
-        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
-        if pid.value == 0:
-            return ""
-        # 打开进程获取名称
-        PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
-        handle = kernel32.OpenProcess(
-            PROCESS_QUERY_LIMITED_INFORMATION, False, pid.value
-        )
-        if not handle:
-            return ""
-        try:
-            buf = ctypes.create_unicode_buffer(260)
-            size = ctypes.wintypes.DWORD(260)
-            if kernel32.QueryFullProcessImageNameW(handle, 0, buf, ctypes.byref(size)):
-                # 返回文件名部分，如 "Code.exe"
-                full_path = buf.value
-                return full_path.rsplit("\\", 1)[-1]
-            return ""
-        finally:
-            kernel32.CloseHandle(handle)
-    except Exception:
-        return ""
 
 
 class ClipboardMonitor:
@@ -116,23 +78,28 @@ class ClipboardMonitor:
         self._process_text(text)
 
     def _poll_clipboard(self) -> None:
-        """fallback 轮询：通过 win32clipboard 读取 CF_UNICODETEXT"""
+        """fallback 轮询：Windows 用 win32clipboard，其他平台用 QClipboard"""
         if self._paused:
             return
         try:
-            import win32clipboard
-            win32clipboard.OpenClipboard()
-            try:
-                if win32clipboard.IsClipboardFormatAvailable(
-                    win32clipboard.CF_UNICODETEXT
-                ):
-                    text = win32clipboard.GetClipboardData(
+            from platform_utils import IS_WINDOWS
+            if IS_WINDOWS:
+                import win32clipboard
+                win32clipboard.OpenClipboard()
+                try:
+                    if win32clipboard.IsClipboardFormatAvailable(
                         win32clipboard.CF_UNICODETEXT
-                    )
-                else:
-                    text = ""
-            finally:
-                win32clipboard.CloseClipboard()
+                    ):
+                        text = win32clipboard.GetClipboardData(
+                            win32clipboard.CF_UNICODETEXT
+                        )
+                    else:
+                        text = ""
+                finally:
+                    win32clipboard.CloseClipboard()
+            else:
+                clipboard = QApplication.clipboard()
+                text = clipboard.text() if clipboard else ""
         except Exception:
             # 剪贴板被锁定或其他错误，静默跳过
             return
@@ -156,7 +123,7 @@ class ClipboardMonitor:
         # 智能抑制：前台进程在白名单��则跳过
         suppress_list = self._config.get("suppress_processes", [])
         if suppress_list:
-            fg_process = _get_foreground_process_name()
+            fg_process = get_foreground_process_name()
             if fg_process and fg_process in suppress_list:
                 logger.debug("智能抑制：前台进程 %s 在白名单中，跳过", fg_process)
                 return

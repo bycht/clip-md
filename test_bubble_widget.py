@@ -293,7 +293,7 @@ class TestClickBehavior(unittest.TestCase):
         """成功状态 + 有文件路径 → 再次点击打开文件"""
         self._click()  # → SUCCESS
         self.b._saved_path = "/tmp/test.md"
-        with patch("bubble_widget.os.startfile") as mock_open:
+        with patch("platform_utils.open_file") as mock_open:
             self._click()
             mock_open.assert_called_once_with("/tmp/test.md")
 

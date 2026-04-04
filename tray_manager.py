@@ -1,17 +1,23 @@
-"""系统托盘管理 - 托盘图标、右键菜单、全局快捷键、最近未保存队列"""
+"""系统托盘管理 - 托盘图标、右键菜单、全局快捷键、最近未保存队列（跨平台）"""
 
 import logging
-import os
 import sys
-import winreg
 from collections import deque
 from pathlib import Path
 
-import keyboard
 from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import QApplication, QFileDialog, QMenu, QSystemTrayIcon
 
 from filename_generator import generate_filename
+from platform_utils import (
+    is_light_taskbar,
+    open_file,
+    register_hotkey,
+    unregister_hotkeys,
+    is_autostart_enabled,
+    set_autostart,
+    remove_autostart,
+)
 from signal_bus import get_signal_bus
 
 logger = logging.getLogger(__name__)
@@ -25,11 +31,6 @@ _ICONS = {
     (True, False):  _BASE_DIR / "assets" / "icon_dark.ico",        # 浅色任务栏，正常
     (True, True):   _BASE_DIR / "assets" / "icon_dark_paused.ico", # 浅色任务栏，暂停
 }
-
-# 注册表路径
-_REG_RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
-_REG_APP_NAME = "ClipMD"
-_REG_THEME_KEY = r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
 
 
 class TrayManager:
@@ -71,22 +72,9 @@ class TrayManager:
 
     # --- 图标 & Tooltip ---
 
-    @staticmethod
-    def _is_light_taskbar() -> bool:
-        """检测任务栏是否为浅色主题（读取 SystemUsesLightTheme）"""
-        try:
-            key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, _REG_THEME_KEY, 0, winreg.KEY_READ)
-            try:
-                value, _ = winreg.QueryValueEx(key, "SystemUsesLightTheme")
-                return value == 1
-            finally:
-                winreg.CloseKey(key)
-        except Exception:
-            return False  # 默认深色任务栏
-
     def _update_icon(self) -> None:
         """根据任务栏主题 + 暂停状态选择图标"""
-        light = self._is_light_taskbar()
+        light = is_light_taskbar()
         icon_path = _ICONS.get((light, self._paused))
         if icon_path and icon_path.exists():
             self._tray.setIcon(QIcon(str(icon_path)))
@@ -131,7 +119,7 @@ class TrayManager:
         # 开机自启
         self._autostart_action = self._menu.addAction("开机自启", self._toggle_autostart)
         self._autostart_action.setCheckable(True)
-        self._autostart_action.setChecked(self._is_autostart_enabled())
+        self._autostart_action.setChecked(is_autostart_enabled())
 
         self._menu.addSeparator()
 
@@ -173,7 +161,7 @@ class TrayManager:
         """打开保存文件夹"""
         save_path = self._config.get("save_path", "")
         if save_path and Path(save_path).exists():
-            os.startfile(save_path)
+            open_file(save_path)
         else:
             logger.warning("保存路径不存在: %s", save_path)
 
@@ -189,13 +177,13 @@ class TrayManager:
 
     def _toggle_autostart(self) -> None:
         """切换开机自启"""
-        if self._is_autostart_enabled():
-            self._remove_autostart()
+        if is_autostart_enabled():
+            remove_autostart()
             self._autostart_action.setChecked(False)
         else:
-            self._set_autostart()
+            set_autostart()
             self._autostart_action.setChecked(True)
-        self._config.set("auto_start", self._is_autostart_enabled())
+        self._config.set("auto_start", is_autostart_enabled())
 
     def _save_from_queue(self, text: str) -> None:
         """从未保存队列中保存某条"""
@@ -209,7 +197,7 @@ class TrayManager:
 
     def _quit(self) -> None:
         """退出应用"""
-        self._unregister_hotkey()
+        unregister_hotkeys()
         self._tray.hide()
         QApplication.quit()
 
@@ -231,8 +219,6 @@ class TrayManager:
         """保存成功，更新计数和队列"""
         self._today_count += 1
         self._update_tooltip()
-        # 从未保存队列中移除已保存的内容（如果存在）
-        # 无法精确匹配原文，所以不做移除（气泡点击保存时不经过队列）
 
     def _on_pause_toggled(self, paused: bool) -> None:
         """外部触发的暂停状态变更"""
@@ -246,21 +232,7 @@ class TrayManager:
     def _register_hotkey(self) -> None:
         """注册全局快捷键"""
         hotkey = self._config.get("hotkey", "ctrl+alt+m")
-        try:
-            keyboard.add_hotkey(hotkey, self._on_hotkey, suppress=False)
-            self._hotkey_registered = True
-            logger.info("全局快捷键已注册: %s", hotkey)
-        except Exception as e:
-            logger.error("全局快捷键注册失败: %s", e)
-
-    def _unregister_hotkey(self) -> None:
-        """注销全局快捷键"""
-        if self._hotkey_registered:
-            try:
-                keyboard.unhook_all_hotkeys()
-                self._hotkey_registered = False
-            except Exception:
-                pass
+        self._hotkey_registered = register_hotkey(hotkey, self._on_hotkey)
 
     def _on_hotkey(self) -> None:
         """快捷键回调：强制保存当前剪贴板为 .md"""
@@ -273,54 +245,5 @@ class TrayManager:
             return
         if not text.strip():
             return
-        # 保存为 Markdown
         self._bus.save_requested.emit(text)
         logger.info("快捷键触发保存为 .md")
-
-    # --- 开机自启（注册表）---
-
-    @staticmethod
-    def _is_autostart_enabled() -> bool:
-        """检查是否已设置开机自启"""
-        try:
-            key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, _REG_RUN_KEY, 0, winreg.KEY_READ)
-            try:
-                winreg.QueryValueEx(key, _REG_APP_NAME)
-                return True
-            except FileNotFoundError:
-                return False
-            finally:
-                winreg.CloseKey(key)
-        except Exception:
-            return False
-
-    @staticmethod
-    def _set_autostart() -> None:
-        """写入注册表，启用开机自启"""
-        try:
-            exe_path = sys.executable
-            # 如果是打包的 exe，直接用；否则用 python + 脚本路径
-            if getattr(sys, "frozen", False):
-                cmd = f'"{exe_path}"'
-            else:
-                script = Path(__file__).parent / "main.py"
-                cmd = f'"{exe_path}" "{script}"'
-            key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, _REG_RUN_KEY, 0, winreg.KEY_SET_VALUE)
-            winreg.SetValueEx(key, _REG_APP_NAME, 0, winreg.REG_SZ, cmd)
-            winreg.CloseKey(key)
-            logger.info("已启用开机自启")
-        except Exception as e:
-            logger.error("设置开机自启失败: %s", e)
-
-    @staticmethod
-    def _remove_autostart() -> None:
-        """删除注册表项，禁用开机自启"""
-        try:
-            key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, _REG_RUN_KEY, 0, winreg.KEY_SET_VALUE)
-            winreg.DeleteValue(key, _REG_APP_NAME)
-            winreg.CloseKey(key)
-            logger.info("已禁用开机自启")
-        except FileNotFoundError:
-            pass  # 本来就没设置
-        except Exception as e:
-            logger.error("移除开机自启失败: %s", e)

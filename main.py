@@ -1,19 +1,18 @@
-"""ClipMD 主入口 - 串联所有模块、单实例守护、日志初始化"""
+"""ClipMD 主入口 - 串联所有模块、单实例守护、日志初始化（跨平台）"""
 
-import ctypes
 import logging
-import os
 import sys
 from logging.handlers import RotatingFileHandler
-from pathlib import Path
 
 from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
 
 def _setup_logging() -> None:
-    """初始化日志：RotatingFileHandler，%APPDATA%/ClipMD/clipmd.log，1MB x 2"""
-    log_dir = Path(os.environ.get("APPDATA", "")) / "ClipMD"
+    """初始化日志：RotatingFileHandler，平台规范日志目录，1MB x 2"""
+    from platform_utils import get_log_dir
+
+    log_dir = get_log_dir()
     log_dir.mkdir(parents=True, exist_ok=True)
     log_path = log_dir / "clipmd.log"
 
@@ -29,20 +28,6 @@ def _setup_logging() -> None:
     root.addHandler(handler)
 
 
-def _ensure_single_instance() -> bool:
-    """使用 Windows 命名 Mutex 确保单实例，返回 True 表示是首个实例"""
-    try:
-        mutex = ctypes.windll.kernel32.CreateMutexW(None, False, "ClipMD_SingleInstance_Mutex")
-        last_error = ctypes.windll.kernel32.GetLastError()
-        ERROR_ALREADY_EXISTS = 183
-        if last_error == ERROR_ALREADY_EXISTS:
-            return False
-        return True
-    except Exception:
-        # 无法创建 Mutex 时放行，避免阻止启动
-        return True
-
-
 def main() -> None:
     """主函数"""
     # 高 DPI 适配（必须在 QApplication 之前设置）
@@ -53,8 +38,9 @@ def main() -> None:
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)  # 无主窗口，托盘常驻
 
-    # 单实例守护
-    if not _ensure_single_instance():
+    # 单实例守护（跨平台）
+    from platform_utils import ensure_single_instance
+    if not ensure_single_instance():
         QMessageBox.information(None, "ClipMD", "ClipMD 已在运行")
         sys.exit(0)
 
