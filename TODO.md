@@ -32,15 +32,15 @@
 - [x] 剪贴板读取 try/except，被锁时静默跳过
 
 ### file_saver.py — 文件保存
-- [ ] 文件名生成：YYYY-MM-DD_前10字.md/.txt
-- [ ] MD 标题提取：优先 # 标题行，否则正文前 10 字
-- [ ] 非 MD：正文前 10 字
-- [ ] 文件名清洗：移除非法字符，空格替换为下划线
-- [ ] 重复处理：同名文件追加 _1、_2 序号
-- [ ] 存储分流：is_markdown=True → 根目录 .md，False → clipboard/ 子目录 .txt
-- [ ] clipboard/ 子目录自动创建
-- [ ] 异步写入：QThread 执行，完成后 emit save_completed/save_failed
-- [ ] 编码 UTF-8 无 BOM
+- [x] 文件名生成：YYYY-MM-DD_前10字.md/.txt
+- [x] MD 标题提取：优先 # 标题行，否则正文前 10 字
+- [x] 非 MD：正文前 10 字
+- [x] 文件名清洗：移除非法字符，空格替换为下划线
+- [x] 重复处理：同名文件追加 _1、_2 序号
+- [x] 存储分流：is_markdown=True → 根目录 .md，False → clipboard/ 子目录 .txt
+- [x] clipboard/ 子目录自动创建
+- [x] 异步写入：QThread 执行，完成后 emit save_completed/save_failed
+- [x] 编码 UTF-8 无 BOM
 
 ---
 
