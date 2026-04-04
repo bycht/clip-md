@@ -41,28 +41,28 @@
 ## Phase 2：文件名生成模块 + 集成
 
 ### filename_generator.py（新建）
-- [ ] 创建 generate_filename(text: str) → str 函数，返回完整文件名（含 .md 后缀）
-- [ ] 调用 keyword_extractor.extract_keywords(text, 2)
-- [ ] **三级 fallback 链全部封装在此模块内**：
+- [x] 创建 generate_filename(text: str) → str 函数，返回完整文件名（含 .md 后缀）
+- [x] 调用 keyword_extractor.extract_keywords(text, 2)
+- [x] **三级 fallback 链全部封装在此模块内**：
   - 关键词非空 → 拼接为 `关键词1_关键词2.md`
   - 关键词为空 → fallback 到正文前 10 字 `.md`（内部实现 extract_first_10_chars 辅助函数）
   - 前 10 字清洗后也为空 → fallback 到时间戳 `20260404_143022.md`
-- [ ] 创建 clean_filename(name: str) → str 辅助函数：
+- [x] 创建 clean_filename(name: str) → str 辅助函数：
   - 非法字符移除（`\ / : * ? " < > |`）
   - emoji 移除
   - 空格替换下划线
   - 连续下划线合并为单个
   - 总长度限制 50 字符（超出截断）
   - **截断后去掉末尾下划线**
-- [ ] **每一级 fallback 后都校验**：清洗结果为空或仅剩下划线 → 跳到下一级
+- [x] **每一级 fallback 后都校验**：清洗结果为空或仅剩下划线 → 跳到下一级
 
 ### filename_generator 单元测试
-- [ ] 输入正常中文文本 → 返回 `关键词1_关键词2.md`
-- [ ] 输入正常英文文本 → 返回合理文件名
-- [ ] 输入纯符号 → 走到时间戳 fallback
-- [ ] 输入含非法字符的文本 → 文件名干净无非法字符
-- [ ] 输入超长文本 → 文件名 ≤ 50 字符，末尾不是下划线
-- [ ] mock keyword_extractor 返回空 → 正确走 fallback
+- [x] 输入正常中文文本 → 返回 `关键词1_关键词2.md`
+- [x] 输入正常英文文本 → 返回合理文件名
+- [x] 输入纯符号 → 走到时间戳 fallback
+- [x] 输入含非法字符的文本 → 文件名干净无非法字符
+- [x] 输入超长文本 → 文件名 ≤ 50 字符，末尾不是下划线
+- [x] mock keyword_extractor 返回空 → 正确走 fallback
 
 ### file_saver.py（修改 — 瘦身为纯 IO）
 - [ ] 移除所有文件名生成逻辑（三级 fallback、清洗等）
