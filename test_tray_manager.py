@@ -133,37 +133,77 @@ class TestThemeDetection(unittest.TestCase):
 # ====================================================================
 
 class TestIconGenerator(unittest.TestCase):
+    """验证 generate_icons.py 的圆角矩形 + M↓ 徽章生成"""
 
-    def test_draw_c_ring_returns_rgba(self):
-        from generate_icons import draw_c_ring
-        img = draw_c_ring(48, (255, 255, 255, 255))
+    def test_draw_badge_returns_rgba(self):
+        from generate_icons import draw_badge
+        img = draw_badge(48, (255, 255, 255, 255))
         self.assertEqual(img.mode, "RGBA")
         self.assertEqual(img.size, (48, 48))
 
-    def test_draw_c_ring_has_content(self):
+    def test_draw_badge_has_content(self):
         """生成的图标不应全透明"""
-        from generate_icons import draw_c_ring
-        img = draw_c_ring(48, (255, 255, 255, 255))
-        # 至少有一些非透明像素
+        from generate_icons import draw_badge
+        img = draw_badge(48, (255, 255, 255, 255))
         pixels = list(img.getdata())
         non_transparent = [p for p in pixels if p[3] > 0]
         self.assertGreater(len(non_transparent), 0)
 
-    def test_draw_c_ring_16px(self):
-        """16px 尺寸也能正常生成"""
-        from generate_icons import draw_c_ring
-        img = draw_c_ring(16, (26, 26, 26, 255))
-        self.assertEqual(img.size, (16, 16))
+    def test_draw_badge_all_sizes(self):
+        """16/24/32/48 四种尺寸均能正常生成"""
+        from generate_icons import draw_badge
+        for sz in [16, 24, 32, 48]:
+            img = draw_badge(sz, (26, 26, 26, 255))
+            self.assertEqual(img.size, (sz, sz), f"{sz}px 尺寸生成失败")
 
     def test_paused_alpha_lower(self):
         """暂停变体的像素 alpha 应低于正常变体"""
-        from generate_icons import draw_c_ring
-        normal = draw_c_ring(48, (255, 255, 255, 255))
-        paused = draw_c_ring(48, (255, 255, 255, 102))
+        from generate_icons import draw_badge
+        normal = draw_badge(48, (255, 255, 255, 255))
+        paused = draw_badge(48, (255, 255, 255, 102))
 
         normal_max_a = max(p[3] for p in normal.getdata())
         paused_max_a = max(p[3] for p in paused.getdata())
         self.assertGreater(normal_max_a, paused_max_a)
+
+    def test_uses_consolas_font(self):
+        """generate_icons.py 使用 Consolas 等宽字体"""
+        import generate_icons
+        self.assertIn("consola", generate_icons.FONT_PATH.lower())
+
+    def test_uses_supersampling(self):
+        """draw_badge 使用 4x 超采样抗锯齿"""
+        import inspect
+        from generate_icons import draw_badge
+        source = inspect.getsource(draw_badge)
+        self.assertIn("ss = 4", source)
+        self.assertIn("LANCZOS", source)
+
+    def test_draws_rounded_rectangle(self):
+        """draw_badge 绘制圆角矩形"""
+        import inspect
+        from generate_icons import draw_badge
+        source = inspect.getsource(draw_badge)
+        self.assertIn("rounded_rectangle", source)
+
+    def test_draws_m_arrow_text(self):
+        """draw_badge 绘制 M↓ 文字"""
+        import inspect
+        from generate_icons import draw_badge
+        source = inspect.getsource(draw_badge)
+        self.assertIn("M\\u2193", source)
+
+    def test_white_and_black_variants_differ(self):
+        """白色版和黑色版的像素值应不同"""
+        from generate_icons import draw_badge
+        white = draw_badge(48, (255, 255, 255, 255))
+        black = draw_badge(48, (26, 26, 26, 255))
+        white_pixels = list(white.getdata())
+        black_pixels = list(black.getdata())
+        # 找一个有内容的像素对比
+        diffs = [i for i, (w, b) in enumerate(zip(white_pixels, black_pixels))
+                 if w[3] > 0 and b[3] > 0 and w[:3] != b[:3]]
+        self.assertGreater(len(diffs), 0)
 
 
 if __name__ == "__main__":
