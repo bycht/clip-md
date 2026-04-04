@@ -34,8 +34,9 @@ class BubbleWidget(QWidget):
     """鼠标旁浮出的气泡图标"""
 
     # 基准尺寸（会根据 DPI 缩放）
-    _BASE_VISUAL = 24
-    _BASE_HOTZONE = 34
+    # 热区 = 视觉，无间距，避免系统窗口背景透出灰框
+    _BASE_VISUAL = 28
+    _BASE_HOTZONE = 28
     _BASE_OFFSET_X = 20
     _BASE_OFFSET_Y = 15
 
@@ -204,26 +205,14 @@ class BubbleWidget(QWidget):
     def paintEvent(self, event) -> None:
         """绘制气泡图标（含手动阴影，不使用 QGraphicsDropShadowEffect）"""
         painter = QPainter(self)
+        # 强制清透整个画布（消除 Windows 默认灰色窗口背景）
+        painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_Clear)
+        painter.fillRect(self.rect(), Qt.GlobalColor.transparent)
+        painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_SourceOver)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
-        hotzone = self._scaled(self._BASE_HOTZONE)
-        visual = self._scaled(self._BASE_VISUAL)
-        margin = (hotzone - visual) // 2
-        radius = self._scaled(6)
-
-        # 手动绘制柔和阴影（多层半透明圆角矩形，模拟模糊效果）
-        shadow_layers = [
-            (2, QColor(0, 0, 0, 12)),
-            (1, QColor(0, 0, 0, 25)),
-        ]
-        painter.setPen(Qt.PenStyle.NoPen)
-        for offset, color in shadow_layers:
-            painter.setBrush(color)
-            painter.drawRoundedRect(
-                margin - offset, margin + self._scaled(1),
-                visual + offset * 2, visual + offset * 2,
-                radius + offset, radius + offset,
-            )
+        size = self._scaled(self._BASE_VISUAL)
+        radius = self._scaled(8)  # ~29% 边长，圆润但不全圆
 
         # 背景色
         if self._state == _State.SUCCESS:
@@ -233,9 +222,10 @@ class BubbleWidget(QWidget):
         else:
             bg = self._bg_color
 
-        # 绘制圆角方形背景
+        # 按钮填满整个 widget，无灰色边框
+        painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(bg)
-        painter.drawRoundedRect(margin, margin, visual, visual, radius, radius)
+        painter.drawRoundedRect(0, 0, size, size, radius, radius)
 
         # 绘制文字图标
         text_color = self._text_color if self._state == _State.IDLE else QColor(255, 255, 255)
@@ -243,20 +233,20 @@ class BubbleWidget(QWidget):
 
         if self._state == _State.SUCCESS:
             icon_text = "✓"
-            font_size = self._scaled(14)
+            font_size = self._scaled(15)
         elif self._state == _State.FAILED:
             icon_text = "⚠"
-            font_size = self._scaled(12)
+            font_size = self._scaled(13)
         else:
             icon_text = "M↓"
-            font_size = self._scaled(10)
+            font_size = self._scaled(11)
 
         font = QFont("Segoe UI", font_size)
         font.setBold(True)
         font.setPixelSize(font_size)
         painter.setFont(font)
         painter.drawText(
-            margin, margin, visual, visual,
+            0, 0, size, size,
             Qt.AlignmentFlag.AlignCenter, icon_text,
         )
         painter.end()

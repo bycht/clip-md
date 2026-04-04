@@ -19,22 +19,14 @@ from signal_bus import get_signal_bus
 # ====================================================================
 
 class TestSizeConstants(unittest.TestCase):
-    """验证缩小后的尺寸常量"""
+    """验证尺寸常量（热区=视觉，无灰框）"""
 
-    def test_visual_24(self):
-        self.assertEqual(BubbleWidget._BASE_VISUAL, 24)
+    def test_visual_28(self):
+        self.assertEqual(BubbleWidget._BASE_VISUAL, 28)
 
-    def test_hotzone_34(self):
-        self.assertEqual(BubbleWidget._BASE_HOTZONE, 34)
-
-    def test_hotzone_larger_than_visual(self):
-        """热区必须大于视觉区域"""
-        self.assertGreater(BubbleWidget._BASE_HOTZONE, BubbleWidget._BASE_VISUAL)
-
-    def test_margin_per_side(self):
-        """每侧间距 = (hotzone - visual) / 2 = 5px"""
-        margin = (BubbleWidget._BASE_HOTZONE - BubbleWidget._BASE_VISUAL) // 2
-        self.assertEqual(margin, 5)
+    def test_hotzone_equals_visual(self):
+        """热区 = 视觉，无间距，消除灰框"""
+        self.assertEqual(BubbleWidget._BASE_HOTZONE, BubbleWidget._BASE_VISUAL)
 
 
 # ====================================================================
@@ -121,8 +113,8 @@ class TestDPIScaling(unittest.TestCase):
     def test_size_hint_uses_hotzone(self):
         self.b._dpr = 1.0
         hint = self.b.sizeHint()
-        self.assertEqual(hint.width(), 34)
-        self.assertEqual(hint.height(), 34)
+        self.assertEqual(hint.width(), 28)
+        self.assertEqual(hint.height(), 28)
 
 
 # ====================================================================
@@ -157,41 +149,37 @@ class TestPaintEvent(unittest.TestCase):
         self.b.show()
         self.b.repaint()
 
-    def test_margin_calculation(self):
-        """margin = (hotzone - visual) / 2 保证图标居中"""
+    def test_no_margin(self):
+        """热区=视觉，margin=0，按钮填满 widget"""
         hotzone = self.b._scaled(self.b._BASE_HOTZONE)
         visual = self.b._scaled(self.b._BASE_VISUAL)
-        margin = (hotzone - visual) // 2
-        self.assertEqual(margin, 5)
-        # visual + 2*margin 应 <= hotzone
-        self.assertLessEqual(visual + 2 * margin, hotzone)
+        self.assertEqual(hotzone, visual)
 
 
 # ====================================================================
 # 阴影参数
 # ====================================================================
 
-class TestShadow(unittest.TestCase):
+class TestPaintDesign(unittest.TestCase):
+    """验证无阴影、按钮填满 widget 的绘制设计"""
 
-    def test_shadow_layers_count(self):
-        """阴影层数为 2（等比缩小后）"""
+    def test_no_shadow_layers(self):
+        """已移除阴影层"""
         import inspect
         source = inspect.getsource(BubbleWidget.paintEvent)
-        # 检查 shadow_layers 定义中有 2 个元组
-        self.assertIn("(2, QColor(0, 0, 0, 12))", source)
-        self.assertIn("(1, QColor(0, 0, 0, 25))", source)
+        self.assertNotIn("shadow_layers", source)
 
-    def test_shadow_y_offset_scaled_1(self):
-        """阴影 y 偏移为 _scaled(1)"""
+    def test_corner_radius(self):
+        """圆角半径 = _scaled(8)，约 29% 边长"""
         import inspect
         source = inspect.getsource(BubbleWidget.paintEvent)
-        self.assertIn("self._scaled(1)", source)
+        self.assertIn("radius = self._scaled(8)", source)
 
-    def test_corner_radius_6(self):
-        """圆角半径为 _scaled(6)"""
+    def test_draws_at_origin(self):
+        """按钮从 (0,0) 开始绘制，填满 widget"""
         import inspect
         source = inspect.getsource(BubbleWidget.paintEvent)
-        self.assertIn("self._scaled(6)", source)
+        self.assertIn("drawRoundedRect(0, 0, size, size", source)
 
 
 # ====================================================================
@@ -200,23 +188,20 @@ class TestShadow(unittest.TestCase):
 
 class TestFontSizes(unittest.TestCase):
 
-    def test_idle_font_10(self):
+    def test_idle_font_11(self):
         import inspect
         source = inspect.getsource(BubbleWidget.paintEvent)
-        # M↓ 字号
-        self.assertIn("self._scaled(10)", source)
+        self.assertIn("self._scaled(11)", source)
 
-    def test_success_font_14(self):
+    def test_success_font_15(self):
         import inspect
         source = inspect.getsource(BubbleWidget.paintEvent)
-        # ✓ 字号
-        self.assertIn("self._scaled(14)", source)
+        self.assertIn("self._scaled(15)", source)
 
-    def test_failed_font_12(self):
+    def test_failed_font_13(self):
         import inspect
         source = inspect.getsource(BubbleWidget.paintEvent)
-        # ⚠ 字号
-        self.assertIn("self._scaled(12)", source)
+        self.assertIn("self._scaled(13)", source)
 
 
 # ====================================================================
