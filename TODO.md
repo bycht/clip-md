@@ -109,7 +109,7 @@
 
 ## Phase 5：打包与发布
 
-- [ ] PyInstaller 打包为单文件 .exe（--onefile --noconsole）
-- [ ] 测试打包后功能完整性
-- [ ] 编写 README.md（项目介绍、截图、安装使用说明）
-- [ ] GitHub Release 发布
+- [x] PyInstaller 打包为单文件 .exe（--onefile --noconsole）
+- [x] 测试打包后功能完整性
+- [x] 编写 README.md（项目介绍、截图、安装使用说明）
+- [x] GitHub Release 发布
