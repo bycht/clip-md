@@ -12,7 +12,7 @@ from PyQt6.QtWidgets import QApplication
 from file_saver import (
     FileSaver,
     SaveWorker,
-    _extract_title,
+    extract_title,
     _resolve_duplicate,
     _sanitize_filename,
     build_save_path,
@@ -40,26 +40,26 @@ def tmp_dir():
 class TestExtractTitle:
     def test_md_with_heading(self):
         # "关于RAG架构的详细说明" 共 12 字符，截取前 10
-        assert _extract_title("# 关于RAG架构的详细说明\n内容", True) == "关于RAG架构的详细"
+        assert extract_title("# 关于RAG架构的详细说明\n内容", True) == "关于RAG架构的详细"
 
     def test_md_h2(self):
-        assert _extract_title("## 二级标题内容说明\n正文", True) == "二级标题内容说明"
+        assert extract_title("## 二级标题内容说明\n正文", True) == "二级标题内容说明"
 
     def test_md_no_heading_strips_symbols(self):
-        title = _extract_title("**加粗** 和一些文本内容描述", True)
+        title = extract_title("**加粗** 和一些文本内容描述", True)
         assert "*" not in title
         assert len(title) <= 10
 
     def test_non_md(self):
-        assert _extract_title("这是一段普通文本的前十个字还有更多", False) == "这是一段普通文本的前"
+        assert extract_title("这是一段普通文本的前十个字还有更多", False) == "这是一段普通文本的前"
 
     def test_multiline_non_md(self):
-        title = _extract_title("第一行\n第二行\n第三行", False)
+        title = extract_title("第一行\n第二行\n第三行", False)
         assert "\n" not in title
 
     def test_empty_text(self):
-        assert _extract_title("", True) == ""
-        assert _extract_title("", False) == ""
+        assert extract_title("", True) == ""
+        assert extract_title("", False) == ""
 
 
 # --- 文件名清洗 ---

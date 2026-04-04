@@ -65,15 +65,15 @@
 - [x] DPI 自适应缩放
 
 ### tray_manager.py — 系统托盘
-- [ ] QSystemTrayIcon + 自定义 MD 图标
-- [ ] 状态指示：正常 / 暂停变灰
-- [ ] Tooltip：ClipMD · MD模式/智能模式 · 今日已保存 N 条
-- [ ] 左键单击 → 打开保存文件夹
-- [ ] 右键菜单：设置保存路径、打开保存文件夹、最近未保存(子菜单 max 5)、模式切换、暂停/恢复、开机自启、退出
-- [ ] 模式切换：emit mode_changed，持久化
-- [ ] 最近未保存队列：维护 unsaved_queue（含原文 + is_markdown），子菜单显示前 10 字标题
-- [ ] 全局快捷键 Ctrl+Alt+M：强制保存为 .md
-- [ ] 开机自启：读写注册表 HKCU\...\Run
+- [x] QSystemTrayIcon + 自定义 MD 图标
+- [x] 状态指示：正常 / 暂停变灰
+- [x] Tooltip：ClipMD · MD模式/智能模式 · 今日已保存 N 条
+- [x] 左键单击 → 打开保存文件夹
+- [x] 右键菜单：设置保存路径、打开保存文件夹、最近未保存(子菜单 max 5)、模式切换、暂停/恢复、开机自启、退出
+- [x] 模式切换：emit mode_changed，持久化
+- [x] 最近未保存队列：维护 unsaved_queue（含原文 + is_markdown），子菜单显示前 10 字标题
+- [x] 全局快捷键 Ctrl+Alt+M：强制保存为 .md
+- [x] 开机自启：读写注册表 HKCU\...\Run
 
 ### welcome_dialog.py — 首次引导
 - [ ] 深色圆角精美窗口

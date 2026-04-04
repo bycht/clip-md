@@ -21,7 +21,7 @@ RE_MD_SYMBOLS = re.compile(r"[#*_`>\[\]()!~\-]")
 RE_FIRST_HEADING = re.compile(r"^#{1,6}\s+(.+)", re.MULTILINE)
 
 
-def _extract_title(text: str, is_markdown: bool) -> str:
+def extract_title(text: str, is_markdown: bool) -> str:
     """提取文件名用的标题
 
     MD 内容：优先取第一个 # 标题行，否则取正文前 10 字（去 MD 符号）
@@ -74,7 +74,7 @@ def build_save_path(
     MD → 根目录/.md，非 MD → clipboard/ 子目录/.txt
     """
     root = Path(save_root)
-    title = _extract_title(text, is_markdown)
+    title = extract_title(text, is_markdown)
     title = _sanitize_filename(title)
     today = date.today().isoformat()
 
