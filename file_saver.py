@@ -1,48 +1,14 @@
-"""文件保存 - 文件命名、清洗、异步写入，统一存 .md"""
+"""文件保存 - 纯 IO 模块，拿文件名 → 解决重复 → 异步写入文件"""
 
 import logging
-import re
-from datetime import date
 from pathlib import Path
 
 from PyQt6.QtCore import QThread, pyqtSignal
 
+from filename_generator import generate_filename
 from signal_bus import get_signal_bus
 
 logger = logging.getLogger(__name__)
-
-# 文件名非法字符
-RE_ILLEGAL_CHARS = re.compile(r'[\\/:*?"<>|]')
-
-# Markdown 符号（用于从正文提取标题时去除）
-RE_MD_SYMBOLS = re.compile(r"[#*_`>\[\]()!~\-]")
-
-# 第一个 # 标题行
-RE_FIRST_HEADING = re.compile(r"^#{1,6}\s+(.+)", re.MULTILINE)
-
-
-def extract_title(text: str) -> str:
-    """提取文件名用的标题
-
-    优先取第一个 # 标题行，否则取正文前 10 字（去 MD 符号）
-    """
-    m = RE_FIRST_HEADING.search(text)
-    if m:
-        title = m.group(1).strip()
-        return title[:10]
-    # 无标题，取正文前 10 字，去掉 Markdown 符号
-    cleaned = RE_MD_SYMBOLS.sub("", text)
-    cleaned = " ".join(cleaned.split())
-    return cleaned[:10]
-
-
-def _sanitize_filename(name: str) -> str:
-    """清洗文件名：移除非法字符，空格替换为下划线"""
-    name = RE_ILLEGAL_CHARS.sub("", name)
-    name = name.replace(" ", "_")
-    # 去掉首尾下划线
-    name = name.strip("_")
-    return name or "untitled"
 
 
 def _resolve_duplicate(file_path: Path) -> Path:
@@ -61,12 +27,12 @@ def _resolve_duplicate(file_path: Path) -> Path:
 
 
 def build_save_path(save_root: str | Path, text: str) -> Path:
-    """根据内容构建完整的保存路径，统一存 .md 到根目录"""
+    """根据内容构建完整的保存路径，统一存 .md 到根目录
+
+    调用 filename_generator 获取文件名，处理重复序号后返回最终路径。
+    """
     root = Path(save_root)
-    title = extract_title(text)
-    title = _sanitize_filename(title)
-    today = date.today().isoformat()
-    filename = f"{today}_{title}.md"
+    filename = generate_filename(text)
     return _resolve_duplicate(root / filename)
 
 

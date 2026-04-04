@@ -3,7 +3,6 @@
 import shutil
 import sys
 import tempfile
-from datetime import date
 from pathlib import Path
 
 import pytest
@@ -12,14 +11,10 @@ from PyQt6.QtWidgets import QApplication
 from file_saver import (
     FileSaver,
     SaveWorker,
-    extract_title,
     _resolve_duplicate,
-    _sanitize_filename,
     build_save_path,
 )
 from signal_bus import get_signal_bus
-
-TODAY = date.today().isoformat()
 
 
 @pytest.fixture(scope="session")
@@ -33,54 +28,6 @@ def tmp_dir():
     d = Path(tempfile.mkdtemp())
     yield d
     shutil.rmtree(d)
-
-
-# --- 标题提取 ---
-
-class TestExtractTitle:
-    def test_with_heading(self):
-        assert extract_title("# 关于RAG架构的详细说明\n内容") == "关于RAG架构的详细"
-
-    def test_h2(self):
-        assert extract_title("## 二级标题内容说明\n正文") == "二级标题内容说明"
-
-    def test_no_heading_strips_symbols(self):
-        title = extract_title("**加粗** 和一些文本内容描述")
-        assert "*" not in title
-        assert len(title) <= 10
-
-    def test_plain_text(self):
-        title = extract_title("这是一段普通文本的前十个字还有更多")
-        assert len(title) <= 10
-
-    def test_multiline(self):
-        title = extract_title("第一行\n第二行\n第三行")
-        assert "\n" not in title
-
-    def test_empty_text(self):
-        assert extract_title("") == ""
-
-
-# --- 文件名清洗 ---
-
-class TestSanitizeFilename:
-    def test_removes_illegal_chars(self):
-        assert _sanitize_filename('a/b:c*d?e"f<g>h|i') == "abcdefghi"
-
-    def test_spaces_to_underscores(self):
-        assert _sanitize_filename("hello world") == "hello_world"
-
-    def test_empty_becomes_untitled(self):
-        assert _sanitize_filename("") == "untitled"
-
-    def test_only_illegal_chars_becomes_untitled(self):
-        assert _sanitize_filename("***???") == "untitled"
-
-    def test_strips_edge_underscores(self):
-        assert _sanitize_filename(" hello ") == "hello"
-
-    def test_chinese_preserved(self):
-        assert _sanitize_filename("关于RAG架构") == "关于RAG架构"
 
 
 # --- 重复处理 ---
@@ -107,21 +54,22 @@ class TestResolveDuplicate:
 
 class TestBuildSavePath:
     def test_saves_to_root_as_md(self, tmp_dir):
-        p = build_save_path(tmp_dir, "# 标题\n内容")
+        p = build_save_path(tmp_dir, "# 关于RAG架构的详细说明\n内容很多很多")
         assert p.parent == tmp_dir
         assert p.suffix == ".md"
-        assert TODAY in p.name
+        # 新文件名不含日期前缀，由 filename_generator 生成关键词文件名
+        assert len(p.stem) > 0
 
     def test_plain_text_also_md(self, tmp_dir):
-        p = build_save_path(tmp_dir, "普通文本")
+        p = build_save_path(tmp_dir, "普通文本内容用于测试文件保存功能")
         assert p.parent == tmp_dir
         assert p.suffix == ".md"
 
     def test_duplicate_resolved(self, tmp_dir):
-        p1 = build_save_path(tmp_dir, "# 同标题\n内容")
+        p1 = build_save_path(tmp_dir, "# 同标题内容\n重复保存测试")
         p1.parent.mkdir(parents=True, exist_ok=True)
         p1.write_text("x")
-        p2 = build_save_path(tmp_dir, "# 同标题\n内容")
+        p2 = build_save_path(tmp_dir, "# 同标题内容\n重复保存测试")
         assert p2 != p1
         assert "_1" in p2.stem
 

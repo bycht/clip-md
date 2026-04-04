@@ -65,11 +65,11 @@
 - [x] mock keyword_extractor 返回空 → 正确走 fallback
 
 ### file_saver.py（修改 — 瘦身为纯 IO）
-- [ ] 移除所有文件名生成逻辑（三级 fallback、清洗等）
-- [ ] 调用 `filename_generator.generate_filename(text)` 获取文件名
-- [ ] 保留重复文件名追加序号 `_1`、`_2` 逻辑（resolve_duplicate）
-- [ ] 保留异步写入逻辑（QThread）
-- [ ] file_saver 只负责：拿文件名 → 解决重复 → 写入文件 → emit 信号
+- [x] 移除所有文件名生成逻辑（三级 fallback、清洗等）
+- [x] 调用 `filename_generator.generate_filename(text)` 获取文件名
+- [x] 保留重复文件名追加序号 `_1`、`_2` 逻辑（resolve_duplicate）
+- [x] 保留异步写入逻辑（QThread）
+- [x] file_saver 只负责：拿文件名 → 解决重复 → 写入文件 → emit 信号
 
 ### main.py（修改）
 - [ ] 启动时在子线程中调用 **keyword_extractor.warmup()**（不直接 import jieba）
