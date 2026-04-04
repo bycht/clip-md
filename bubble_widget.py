@@ -1,6 +1,5 @@
 """鼠标旁气泡 - 极简图标按钮，淡入淡出，不抢焦点"""
 
-import ctypes
 import logging
 import os
 from enum import Enum, auto
@@ -15,7 +14,7 @@ from PyQt6.QtCore import (
     pyqtProperty,
 )
 from PyQt6.QtGui import QColor, QCursor, QFont, QGuiApplication, QPainter, QPen
-from PyQt6.QtWidgets import QGraphicsDropShadowEffect, QWidget
+from PyQt6.QtWidgets import QWidget
 
 from signal_bus import get_signal_bus
 
@@ -71,23 +70,20 @@ class BubbleWidget(QWidget):
         self._update_theme_colors()
 
         # 窗口属性：无边框、透明、置顶、不抢焦点
+        # 用 Tool（不在任务栏）+ WindowDoesNotAcceptFocus（不抢键盘焦点）
+        # 不用 ToolTip（Win11 上点击后会被系统自动隐藏）
+        # 不用 WS_EX_NOACTIVATE（Win11 上会阻止鼠标事件）
         self.setWindowFlags(
             Qt.WindowType.FramelessWindowHint
             | Qt.WindowType.WindowStaysOnTopHint
-            | Qt.WindowType.Tool  # 不在任务栏显示
+            | Qt.WindowType.Tool
+            | Qt.WindowType.WindowDoesNotAcceptFocus
         )
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
         self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
 
         # 透明度属性（用于动画）
         self._opacity: float = 0.0
-
-        # 柔和投影
-        shadow = QGraphicsDropShadowEffect(self)
-        shadow.setBlurRadius(12)
-        shadow.setOffset(0, 4)
-        shadow.setColor(QColor(0, 0, 0, 77))  # rgba(0,0,0,0.3)
-        self.setGraphicsEffect(shadow)
 
         # 自动消失定时器（3 秒）
         self._timeout_timer = QTimer(self)
@@ -187,9 +183,6 @@ class BubbleWidget(QWidget):
         self.show()
         self._fade_anim.start()
 
-        # 设置 WS_EX_NOACTIVATE（Windows 原生，确保不抢焦点）
-        self._set_no_activate()
-
         # 启动 3 秒倒计时
         self._timeout_timer.start(3000)
         logger.info("气泡弹出")
@@ -220,29 +213,32 @@ class BubbleWidget(QWidget):
 
         return QPoint(x, y)
 
-    def _set_no_activate(self) -> None:
-        """设置 Windows 原生 WS_EX_NOACTIVATE，确保点击不抢焦点"""
-        try:
-            hwnd = int(self.winId())
-            GWL_EXSTYLE = -20
-            WS_EX_NOACTIVATE = 0x08000000
-            style = ctypes.windll.user32.GetWindowLongW(hwnd, GWL_EXSTYLE)
-            ctypes.windll.user32.SetWindowLongW(
-                hwnd, GWL_EXSTYLE, style | WS_EX_NOACTIVATE
-            )
-        except Exception:
-            pass  # 非 Windows 或失败时静默跳过
-
     # --- 绘制 ---
 
     def paintEvent(self, event) -> None:
-        """绘制气泡图标"""
+        """绘制气泡图标（含手动阴影，不使用 QGraphicsDropShadowEffect）"""
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
 
         hotzone = self._scaled(self._BASE_HOTZONE)
         visual = self._scaled(self._BASE_VISUAL)
         margin = (hotzone - visual) // 2
+        radius = self._scaled(8)
+
+        # 手动绘制柔和阴影（多层半透明圆角矩形，模拟模糊效果）
+        shadow_layers = [
+            (3, QColor(0, 0, 0, 12)),
+            (2, QColor(0, 0, 0, 20)),
+            (1, QColor(0, 0, 0, 30)),
+        ]
+        painter.setPen(Qt.PenStyle.NoPen)
+        for offset, color in shadow_layers:
+            painter.setBrush(color)
+            painter.drawRoundedRect(
+                margin - offset, margin + self._scaled(2),
+                visual + offset * 2, visual + offset * 2,
+                radius + offset, radius + offset,
+            )
 
         # 背景色
         if self._state == _State.SUCCESS:
@@ -253,8 +249,6 @@ class BubbleWidget(QWidget):
             bg = self._bg_color
 
         # 绘制圆角方形背景
-        radius = self._scaled(8)
-        painter.setPen(Qt.PenStyle.NoPen)
         painter.setBrush(bg)
         painter.drawRoundedRect(margin, margin, visual, visual, radius, radius)
 
@@ -278,7 +272,7 @@ class BubbleWidget(QWidget):
         painter.setFont(font)
         painter.drawText(
             margin, margin, visual, visual,
-            Qt.AlignmentFlag.AlignCenter, icon_text
+            Qt.AlignmentFlag.AlignCenter, icon_text,
         )
         painter.end()
 
@@ -302,8 +296,16 @@ class BubbleWidget(QWidget):
         """鼠标点击"""
         if event.button() == Qt.MouseButton.LeftButton:
             if self._state == _State.IDLE:
-                # 触发保存
+                # 立即切换为成功状态（不等异步保存完成）
+                self._timeout_timer.stop()
+                self._state = _State.SUCCESS
+                self._force_redraw()
+                # 启动 1.5 秒展示定时器
+                if not self._hovered:
+                    self._success_timer.start(1500)
+                # 触发异步保存
                 self._bus.save_requested.emit(self._text)
+                logger.info("点击保存，立即显示成功状态")
             elif self._state == _State.SUCCESS and self._saved_path:
                 # 成功状态再次点击：打开文件
                 try:
@@ -323,30 +325,34 @@ class BubbleWidget(QWidget):
     # --- 保存结果回调 ---
 
     def _on_save_completed(self, file_path: str) -> None:
-        """保存成功：变绿色 ✓"""
+        """保存成功：记录文件路径（状态已在点击时切换）"""
         if not self.isVisible() or self._state == _State.CLOSING:
             return
-        self._state = _State.SUCCESS
         self._saved_path = file_path
-        self._timeout_timer.stop()
-        self.update()  # 触发重绘
-        # 1.5 秒后淡出（悬停时暂停）
-        if not self._hovered:
-            self._success_timer.start(1500)
-        logger.info("气泡显示保存成功")
+        logger.info("保存成功: %s", file_path)
 
     def _on_save_failed(self, error: str) -> None:
-        """保存失败：红色 ⚠"""
+        """保存失败：回滚为红色 ⚠（即使当前已显示成功状态）"""
         if not self.isVisible() or self._state == _State.CLOSING:
             return
         self._state = _State.FAILED
         self._timeout_timer.stop()
-        self.update()
+        self._success_timer.stop()
+        self._force_redraw()
         # 2 秒后淡出
         QTimer.singleShot(2000, self._fade_out)
-        logger.info("气泡显示保存失败")
+        logger.info("保存失败，气泡切换为错误状态")
 
-    # --- 淡出/关闭 ---
+    # --- 重绘 / 淡出 / 关闭 ---
+
+    def _force_redraw(self) -> None:
+        """强制重绘并提交到屏幕
+
+        WA_TranslucentBackground 使用 layered window，repaint() 只更新内部缓冲区，
+        不触发 UpdateLayeredWindow。需要额外调用 setWindowOpacity 强制提交 surface。
+        """
+        self.repaint()
+        self.setWindowOpacity(self._opacity)
 
     def _fade_out(self) -> None:
         """淡出动画"""
