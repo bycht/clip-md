@@ -1,22 +1,28 @@
 # ClipMD
 
-Windows 系统托盘工具，自动检测剪贴板中的 Markdown 内容，鼠标旁弹出气泡一键保存为 `.md` 文件。
+跨平台系统托盘工具，自动检测剪贴板内容，鼠标旁弹出气泡一键保存为 `.md` 文件。支持 Windows 和 macOS。
 
 ## 功能
 
 - **剪贴板监听** — 事件驱动，零轮询，不占 CPU
 - **鼠标旁气泡** — 检测到内容后在鼠标旁弹出 `M↓` 小图标，左键点击即保存
+- **智能文件名** — 基于 jieba 分词自动提取 4 个关键词作为文件名（如 `检索_RAG_架构_分析.md`）
 - **智能抑制** — 在 VS Code / Typora / Obsidian 等编辑器中复制时不弹气泡
 - **全局快捷键** — `Ctrl+Alt+M` 强制保存当前剪贴板为 Markdown
 - **系统托盘** — 右键菜单管理保存路径、暂停监听、开机自启等
 - **高 DPI 适配** — 支持 4K 屏幕和各种缩放比例
-- **深色/浅色主题** — 自动跟随 Windows 系统主题
+- **深色/浅色主题** — 自动跟随系统主题（Windows / macOS）
 
 ## 安装
 
-### 方式一：下载 exe（推荐）
+### 方式一：下载可执行文件（推荐）
 
-从 [Releases](https://github.com/fluten/ClipMD/releases) 页面下载最新的 `ClipMD.exe`，双击运行即可。
+从 [Releases](https://github.com/fluten/ClipMD/releases) 页面下载：
+
+| 平台 | 文件 | 说明 |
+|------|------|------|
+| Windows | `ClipMD.exe` | 双击运行 |
+| macOS | `ClipMD-macOS` | 下载后执行 `chmod +x ClipMD-macOS`，然后双击或终端运行 |
 
 ### 方式二：从源码运行
 
@@ -26,6 +32,8 @@ cd ClipMD
 pip install -r requirements.txt
 python main.py
 ```
+
+> macOS 用户无需安装 `pywin32`，其余依赖相同。
 
 ## 使用
 
@@ -41,7 +49,11 @@ python main.py
 
 ### 文件命名
 
-保存的文件自动命名为 `YYYY-MM-DD_标题前10字.md`，标题优先从 `# ` 标题行提取。
+保存的文件使用关键词自动命名，三级 fallback 保障：
+
+1. 提取 4 个关键词拼接：`检索_RAG_架构_分析.md`
+2. 提取不出关键词时退化为正文前 10 字
+3. 前 10 字也为空时退化为时间戳：`20260404_143022.md`
 
 ### 快捷键
 
@@ -49,23 +61,38 @@ python main.py
 |--------|------|
 | `Ctrl+Alt+M` | 强制保存当前剪贴板为 .md |
 
+> macOS 上全局快捷键需要在系统偏好设置中授予辅助功能权限。
+
 ## 从源码打包
 
+**Windows：**
 ```bash
 pip install pyinstaller
 pyinstaller ClipMD.spec --clean -y
 ```
 
-生成的 `ClipMD.exe` 在 `dist/` 目录下。
+**macOS：**
+```bash
+pip install pyinstaller
+pyinstaller --onefile --noconsole --collect-data jieba --name ClipMD main.py
+```
+
+生成的可执行文件在 `dist/` 目录下。
 
 ## 系统要求
 
-- Windows 10 / 11
-- 无其他依赖（exe 已包含所有运行时）
+| 平台 | 要求 |
+|------|------|
+| Windows | Windows 10 / 11 |
+| macOS | macOS 12 Monterey 及以上 |
+
+下载可执行文件无需安装 Python，已包含所有运行时。
 
 ## 技术栈
 
-- Python 3.10+ / PyQt6 / pywin32 / keyboard
+- Python 3.10+ / PyQt6 / jieba
+- 平台专属：pywin32（Windows）、fcntl（macOS/Linux）
+- GitHub Actions 自动构建双平台
 - PyInstaller 打包
 
 ## 许可
