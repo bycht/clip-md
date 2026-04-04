@@ -97,8 +97,8 @@
 - [x] 日志初始化：RotatingFileHandler，%APPDATA%/ClipMD/clipmd.log，1MB × 2
 
 ### assets/
-- [ ] 设计托盘图标 icon.ico（MD 字样，16×16 + 32×32，现代简约风格）
-- [ ] 暂停状态灰色变体图标
+- [x] 设计托盘图标 icon.ico（MD 字样，16×16 + 32×32，现代简约风格）
+- [x] 暂停状态灰色变体图标
 
 ### requirements.txt
 - [ ] PyQt6
