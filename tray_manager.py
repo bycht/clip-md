@@ -18,12 +18,18 @@ logger = logging.getLogger(__name__)
 
 # 图标资源路径（打包后在临时目录中，开发时在项目目录中）
 _BASE_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).parent))
-ICON_NORMAL = _BASE_DIR / "assets" / "icon.ico"
-ICON_PAUSED = _BASE_DIR / "assets" / "icon_paused.ico"
+_ICONS = {
+    # (任务栏主题, 暂停状态) → 图标路径
+    (False, False): _BASE_DIR / "assets" / "icon_light.ico",       # 深色任务栏，正常
+    (False, True):  _BASE_DIR / "assets" / "icon_light_paused.ico", # 深色任务栏，暂停
+    (True, False):  _BASE_DIR / "assets" / "icon_dark.ico",        # 浅色任务栏，正常
+    (True, True):   _BASE_DIR / "assets" / "icon_dark_paused.ico", # 浅色任务栏，暂停
+}
 
 # 注册表路径
 _REG_RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 _REG_APP_NAME = "ClipMD"
+_REG_THEME_KEY = r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
 
 
 class TrayManager:
@@ -65,13 +71,26 @@ class TrayManager:
 
     # --- 图标 & Tooltip ---
 
+    @staticmethod
+    def _is_light_taskbar() -> bool:
+        """检测任务栏是否为浅色主题（读取 SystemUsesLightTheme）"""
+        try:
+            key = winreg.OpenKey(winreg.HKEY_CURRENT_USER, _REG_THEME_KEY, 0, winreg.KEY_READ)
+            try:
+                value, _ = winreg.QueryValueEx(key, "SystemUsesLightTheme")
+                return value == 1
+            finally:
+                winreg.CloseKey(key)
+        except Exception:
+            return False  # 默认深色任务栏
+
     def _update_icon(self) -> None:
-        """根据暂停状态切换图标"""
-        icon_path = ICON_PAUSED if self._paused else ICON_NORMAL
-        if icon_path.exists():
+        """根据任务栏主题 + 暂停状态选择图标"""
+        light = self._is_light_taskbar()
+        icon_path = _ICONS.get((light, self._paused))
+        if icon_path and icon_path.exists():
             self._tray.setIcon(QIcon(str(icon_path)))
         else:
-            # 备用：使用应用图标
             app = QApplication.instance()
             if app:
                 self._tray.setIcon(app.windowIcon())
