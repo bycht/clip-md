@@ -7,10 +7,10 @@
 - [x] 定义所有信号：clipboard_changed(str)、content_detected(str, bool)、save_requested(str, bool)、save_completed(str)、save_failed(str)、config_changed(dict)、mode_changed(str)、pause_toggled(bool)
 
 ### config_manager.py — 配置管理
-- [ ] 定义默认配置结构（save_path、mode、auto_start、paused、score_threshold、bubble_timeout_sec、hotkey、suppress_processes）
-- [ ] 读取 %APPDATA%/ClipMD/config.json，不存在时返回 None（触发首次引导）
-- [ ] 原子写入：先写 config.json.tmp 再 os.replace()
-- [ ] 配置变更后 emit config_changed 信号
+- [x] 定义默认配置结构（save_path、mode、auto_start、paused、score_threshold、bubble_timeout_sec、hotkey、suppress_processes）
+- [x] 读取 %APPDATA%/ClipMD/config.json，不存在时返回 None（触发首次引导）
+- [x] 原子写入：先写 config.json.tmp 再 os.replace()
+- [x] 配置变更后 emit config_changed 信号
 
 ---
 
