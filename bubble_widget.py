@@ -34,8 +34,8 @@ class BubbleWidget(QWidget):
     """鼠标旁浮出的气泡图标"""
 
     # 基准尺寸（会根据 DPI 缩放）
-    _BASE_VISUAL = 32
-    _BASE_HOTZONE = 48
+    _BASE_VISUAL = 24
+    _BASE_HOTZONE = 34
     _BASE_OFFSET_X = 20
     _BASE_OFFSET_Y = 15
 
@@ -209,19 +209,18 @@ class BubbleWidget(QWidget):
         hotzone = self._scaled(self._BASE_HOTZONE)
         visual = self._scaled(self._BASE_VISUAL)
         margin = (hotzone - visual) // 2
-        radius = self._scaled(8)
+        radius = self._scaled(6)
 
         # 手动绘制柔和阴影（多层半透明圆角矩形，模拟模糊效果）
         shadow_layers = [
-            (3, QColor(0, 0, 0, 12)),
-            (2, QColor(0, 0, 0, 20)),
-            (1, QColor(0, 0, 0, 30)),
+            (2, QColor(0, 0, 0, 12)),
+            (1, QColor(0, 0, 0, 25)),
         ]
         painter.setPen(Qt.PenStyle.NoPen)
         for offset, color in shadow_layers:
             painter.setBrush(color)
             painter.drawRoundedRect(
-                margin - offset, margin + self._scaled(2),
+                margin - offset, margin + self._scaled(1),
                 visual + offset * 2, visual + offset * 2,
                 radius + offset, radius + offset,
             )
@@ -244,13 +243,13 @@ class BubbleWidget(QWidget):
 
         if self._state == _State.SUCCESS:
             icon_text = "✓"
-            font_size = self._scaled(18)
+            font_size = self._scaled(14)
         elif self._state == _State.FAILED:
             icon_text = "⚠"
-            font_size = self._scaled(16)
+            font_size = self._scaled(12)
         else:
             icon_text = "M↓"
-            font_size = self._scaled(12)
+            font_size = self._scaled(10)
 
         font = QFont("Segoe UI", font_size)
         font.setBold(True)
