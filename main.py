@@ -7,7 +7,7 @@ import sys
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QTimer
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
 
@@ -68,6 +68,7 @@ def main() -> None:
     config_mgr = ConfigManager()
 
     # 首次启动检测
+    tray_guide = None  # 引导气泡引用，防止被垃圾回收
     if config_mgr.load() is None:
         from welcome_dialog import WelcomeDialog
         dlg = WelcomeDialog(config_mgr)
@@ -78,6 +79,11 @@ def main() -> None:
         # welcome_dialog 已写入配置，重新加载
         config_mgr.load()
         logger.info("首次引导完成，保存路径: %s", config_mgr.get("save_path"))
+
+        # 延迟 300ms 显示托盘引导气泡（等托盘图标先出现）
+        from tray_guide import TrayGuide
+        tray_guide = TrayGuide()
+        QTimer.singleShot(300, tray_guide.show_guide)
 
     # 实例化所有模块（信号连接在各模块构造函数中完成）
     from bubble_widget import BubbleWidget

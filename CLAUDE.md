@@ -20,7 +20,7 @@ ClipMD 是一个 Windows 系统托盘工具，监听剪贴板内容，鼠标旁�
 - **信号总线**：所有模块间通信通过 signal_bus.py（QObject 单例）的信号完成，模块之间不直接 import。main.py 负责实例化和信号连接
 - **单实例守护**：main.py 入口用 QSharedMemory 或命名 Mutex 检测，阻止重复启动
 - **线程安全**：文件异步写入在 QThread 中执行，通过信号通知 UI。气泡 UI 所有操作必须在主线程
-- **气泡窗口不抢焦点**：必须设置 Qt.WindowDoesNotAcceptFocus + Qt.WindowStaysOnTopHint + Qt.ToolTip（或平台原生 WS_EX_NOACTIVATE）
+- **气泡窗口不抢焦点**：必须设置 Qt.WindowDoesNotAcceptFocus + Qt.WindowStaysOnTopHint + Qt.Tool + WA_ShowWithoutActivating。注：不用 ToolTip（Win11 上点击后会被系统自动隐藏），不用 WS_EX_NOACTIVATE（Win11 上会阻止鼠标事件）
 - **智能抑制**：clipboard_monitor 在触发检测前先检查前台窗口进程名，命中白名单（VS Code / Typora / Obsidian 等）时跳过
 - **双模式架构**：Markdown 打分始终运行，mode 字段仅控制"非 MD 内容是否弹气泡"和"存到哪里"。信号 content_detected(str, bool) 的 bool 参数 is_markdown 决定气泡图标和保存路径
 

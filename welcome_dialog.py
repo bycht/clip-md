@@ -1,12 +1,7 @@
 """首次启动引导窗口 - 毛玻璃效果，跟随系统深色/浅色主题"""
 
-import ctypes
-import ctypes.wintypes
-import platform
-import winreg
-
-from PyQt6.QtCore import Qt
-from PyQt6.QtGui import QColor, QPainter
+from PyQt6.QtCore import QPoint, Qt
+from PyQt6.QtGui import QColor, QMouseEvent, QPainter
 from PyQt6.QtWidgets import (
     QDialog,
     QFileDialog,
@@ -18,102 +13,14 @@ from PyQt6.QtWidgets import (
 )
 
 from config_manager import DEFAULT_CONFIG
-
-
-def _is_dark_theme() -> bool:
-    """检测 Windows 系统是否为深色主题"""
-    try:
-        key = winreg.OpenKey(
-            winreg.HKEY_CURRENT_USER,
-            r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
-        )
-        value, _ = winreg.QueryValueEx(key, "AppsUseLightTheme")
-        winreg.CloseKey(key)
-        return value == 0
-    except Exception:
-        return True
-
-
-def _get_windows_build() -> int:
-    """获取 Windows 构建号"""
-    try:
-        return int(platform.version().split(".")[-1])
-    except Exception:
-        return 0
-
-
-def _enable_acrylic(hwnd: int, dark: bool) -> bool:
-    """通过 SetWindowCompositionAttribute 启用 Acrylic Blur（Win10 1803+）"""
-    try:
-        # AccentPolicy 结构体
-        class ACCENT_POLICY(ctypes.Structure):
-            _fields_ = [
-                ("AccentState", ctypes.c_int),
-                ("AccentFlags", ctypes.c_int),
-                ("GradientColor", ctypes.c_uint),
-                ("AnimationId", ctypes.c_int),
-            ]
-
-        class WINDOWCOMPOSITIONATTRIBDATA(ctypes.Structure):
-            _fields_ = [
-                ("Attribute", ctypes.c_int),
-                ("Data", ctypes.POINTER(ACCENT_POLICY)),
-                ("SizeOfData", ctypes.c_size_t),
-            ]
-
-        # AccentState: ACCENT_ENABLE_ACRYLICBLURBEHIND = 4
-        # GradientColor: ABGR 格式的半透明底色
-        if dark:
-            gradient = 0xBF1E1E1E  # rgba(30,30,30,0.75) → ABGR
-        else:
-            gradient = 0xBFFFFFFF  # rgba(255,255,255,0.75) → ABGR
-
-        accent = ACCENT_POLICY()
-        accent.AccentState = 4  # ACCENT_ENABLE_ACRYLICBLURBEHIND
-        accent.AccentFlags = 2  # ACCENT_FLAG_DRAW_ALL_BORDERS
-        accent.GradientColor = gradient
-        accent.AnimationId = 0
-
-        data = WINDOWCOMPOSITIONATTRIBDATA()
-        data.Attribute = 19  # WCA_ACCENT_POLICY
-        data.Data = ctypes.pointer(accent)
-        data.SizeOfData = ctypes.sizeof(accent)
-
-        result = ctypes.windll.user32.SetWindowCompositionAttribute(
-            hwnd, ctypes.byref(data)
-        )
-        return bool(result)
-    except Exception:
-        return False
-
-
-def _enable_mica(hwnd: int, dark: bool) -> bool:
-    """通过 DwmSetWindowAttribute 启用 Mica 材质（Win11 22000+）"""
-    try:
-        dwmapi = ctypes.windll.dwmapi
-
-        # 设置深色/浅色模式
-        DWMWA_USE_IMMERSIVE_DARK_MODE = 20
-        use_dark = ctypes.c_int(1 if dark else 0)
-        dwmapi.DwmSetWindowAttribute(
-            hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE,
-            ctypes.byref(use_dark), ctypes.sizeof(use_dark),
-        )
-
-        # 启用 Mica 背景
-        DWMWA_SYSTEMBACKDROP_TYPE = 38
-        backdrop_type = ctypes.c_int(2)  # DWMSBT_MAINWINDOW (Mica)
-        result = dwmapi.DwmSetWindowAttribute(
-            hwnd, DWMWA_SYSTEMBACKDROP_TYPE,
-            ctypes.byref(backdrop_type), ctypes.sizeof(backdrop_type),
-        )
-        return result == 0
-    except Exception:
-        return False
+from theme_utils import enable_acrylic, is_dark_theme
 
 
 # 样式表（背景透明，让毛玻璃效果透出来）
 _DARK_STYLE = """
+* {
+    background: transparent;
+}
 QLabel#title {
     color: #ffffff;
     font-size: 18px;
@@ -144,6 +51,9 @@ QPushButton#primary:hover {
 """
 
 _LIGHT_STYLE = """
+* {
+    background: transparent;
+}
 QLabel#title {
     color: #1a1a1a;
     font-size: 18px;
@@ -186,8 +96,10 @@ class WelcomeDialog(QDialog):
         super().__init__(None)
         self._config = config_manager
         self._chosen_path: str = ""
-        self._dark = _is_dark_theme()
+        self._dark = is_dark_theme()
         self._blur_enabled: bool = False
+        self._blur_active: bool = False  # 毛玻璃是否实际生效
+        self._drag_pos: QPoint | None = None  # 拖动起始位置
 
         self.setWindowTitle("ClipMD")
         self.setFixedSize(400, 200)
@@ -216,32 +128,40 @@ class WelcomeDialog(QDialog):
             self._blur_enabled = True
 
     def _apply_blur(self) -> None:
-        """尝试启用毛玻璃：Win11 优先 Mica，Win10 用 Acrylic，都失败则 fallback"""
+        """尝试启用 Acrylic 毛玻璃（不用 Mica，Mica 会采样壁纸导致偏色）"""
         hwnd = int(self.winId())
-        build = _get_windows_build()
-
-        if build >= 22000:
-            # Win11：优先 Mica
-            if _enable_mica(hwnd, self._dark):
-                return
-        # Win10 / Mica 失败：尝试 Acrylic
-        if _enable_acrylic(hwnd, self._dark):
+        if enable_acrylic(hwnd, self._dark):
+            self._blur_active = True
             return
-        # 都失败：fallback 由 paintEvent 绘制半透明背景
+        # 失败：fallback 由 paintEvent 绘制不透明背景
 
     def paintEvent(self, event) -> None:
-        """绘制圆角背景（毛玻璃的 fallback，或作为毛玻璃的底色补充）"""
+        """绘制圆角背景：毛玻璃生效时极淡底色，否则用不透明 fallback"""
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         painter.setPen(Qt.PenStyle.NoPen)
 
-        if self._dark:
-            painter.setBrush(_DARK_FALLBACK_BG)
+        if self._blur_active:
+            # 毛玻璃已生效，Acrylic 自带底色，这里不再叠加
+            painter.setBrush(QColor(0, 0, 0, 1))
         else:
-            painter.setBrush(_LIGHT_FALLBACK_BG)
+            painter.setBrush(_DARK_FALLBACK_BG if self._dark else _LIGHT_FALLBACK_BG)
 
         painter.drawRoundedRect(self.rect(), 12, 12)
         painter.end()
+
+    # --- 拖动支持（无边框窗口）---
+
+    def mousePressEvent(self, event: QMouseEvent) -> None:
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._drag_pos = event.globalPosition().toPoint() - self.frameGeometry().topLeft()
+
+    def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        if self._drag_pos is not None and event.buttons() & Qt.MouseButton.LeftButton:
+            self.move(event.globalPosition().toPoint() - self._drag_pos)
+
+    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        self._drag_pos = None
 
     def _build_ui(self) -> None:
         """构建界面"""

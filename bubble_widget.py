@@ -17,6 +17,7 @@ from PyQt6.QtGui import QColor, QCursor, QFont, QGuiApplication, QPainter, QPen
 from PyQt6.QtWidgets import QWidget
 
 from signal_bus import get_signal_bus
+from theme_utils import is_dark_theme
 
 logger = logging.getLogger(__name__)
 
@@ -27,21 +28,6 @@ class _State(Enum):
     SUCCESS = auto()    # 保存成功
     FAILED = auto()     # 保存失败
     CLOSING = auto()    # 正在淡出
-
-
-def _is_dark_theme() -> bool:
-    """检测 Windows 系统是否为深色主题"""
-    try:
-        import winreg
-        key = winreg.OpenKey(
-            winreg.HKEY_CURRENT_USER,
-            r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
-        )
-        value, _ = winreg.QueryValueEx(key, "AppsUseLightTheme")
-        winreg.CloseKey(key)
-        return value == 0
-    except Exception:
-        return True  # 默认深色
 
 
 class BubbleWidget(QWidget):
@@ -124,7 +110,7 @@ class BubbleWidget(QWidget):
 
     def _update_theme_colors(self) -> None:
         """根据系统主题设置配色"""
-        dark = _is_dark_theme()
+        dark = is_dark_theme()
         if dark:
             self._bg_color = QColor(30, 30, 30, 224)       # rgba(30,30,30,0.88)
             self._text_color = QColor(255, 255, 255)
