@@ -37,12 +37,12 @@
 ## Issue #001 — 欢迎窗口毛玻璃 + 跟随系统主题（P1）
 
 ### welcome_dialog.py
-- [ ] 检测系统主题：读取注册表 `AppsUseLightTheme`，区分浅色/深色
-- [ ] 实现 Acrylic Blur 效果（Win10: `SetWindowCompositionAttribute`，Win11: 优先 Mica）
-- [ ] 浅色主题：白底半透明 `rgba(255,255,255,0.75)` + 深色文字 + 深色按钮
-- [ ] 深色主题：深底半透明 `rgba(30,30,30,0.75)` + 浅色文字 + 浅色按钮
-- [ ] 保持圆角无边框 + 柔和投影
-- [ ] 测试两种主题下的视觉效果
+- [x] 检测系统主题：读取注册表 `AppsUseLightTheme`，区分浅色/深色
+- [x] 实现 Acrylic Blur 效果（Win10: `SetWindowCompositionAttribute`，Win11: 优先 Mica）
+- [x] 浅色主题：白底半透明 `rgba(255,255,255,0.75)` + 深色文字 + 深色按钮
+- [x] 深色主题：深底半透明 `rgba(30,30,30,0.75)` + 浅色文字 + 浅色按钮
+- [x] 保持圆角无边框 + 柔和投影
+- [x] 测试两种主题下的视觉效果
 
 ---
 
