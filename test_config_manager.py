@@ -62,7 +62,7 @@ class TestSave:
         mgr = cm.ConfigManager()
         mgr.save(dict(cm.DEFAULT_CONFIG))
         data = json.loads(cm.CONFIG_PATH.read_text(encoding="utf-8"))
-        assert data["mode"] == "md"
+        assert data["bubble_timeout_sec"] == 3
 
     def test_save_roundtrip(self):
         mgr = cm.ConfigManager()
@@ -82,7 +82,7 @@ class TestSave:
         mgr = cm.ConfigManager()
         mgr.save(dict(cm.DEFAULT_CONFIG))
         assert len(received) == 1
-        assert received[0]["mode"] == "md"
+        assert "save_path" in received[0]
 
 
 class TestGetSet:
@@ -103,14 +103,11 @@ class TestGetSet:
 class TestDefaultConfig:
     def test_all_keys_present(self):
         expected = {
-            "save_path", "mode", "auto_start", "paused",
-            "score_threshold", "bubble_timeout_sec",
+            "save_path", "auto_start", "paused",
+            "bubble_timeout_sec",
             "hotkey", "suppress_processes",
         }
         assert set(cm.DEFAULT_CONFIG.keys()) == expected
 
-    def test_default_mode_is_md(self):
-        assert cm.DEFAULT_CONFIG["mode"] == "md"
-
-    def test_default_threshold_is_4(self):
-        assert cm.DEFAULT_CONFIG["score_threshold"] == 4
+    def test_default_bubble_timeout(self):
+        assert cm.DEFAULT_CONFIG["bubble_timeout_sec"] == 3

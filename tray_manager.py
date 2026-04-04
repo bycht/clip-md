@@ -35,8 +35,8 @@ class TrayManager:
         self._today_count: int = 0
         self._paused: bool = self._config.get("paused", False)
 
-        # 最近未保存队列：(原文, is_markdown)，最多 5 条
-        self._unsaved_queue: deque[tuple[str, bool]] = deque(maxlen=5)
+        # 最近未保存队列：原文，最多 5 条
+        self._unsaved_queue: deque[str] = deque(maxlen=5)
 
         # 托盘图标
         self._tray = QSystemTrayIcon()
@@ -81,10 +81,8 @@ class TrayManager:
         if self._paused:
             self._tray.setToolTip("ClipMD · 已暂停")
         else:
-            mode = self._config.get("mode", "md")
-            mode_text = "智能模式" if mode == "smart" else "MD模式"
             self._tray.setToolTip(
-                f"ClipMD · {mode_text} · 今日已保存 {self._today_count} 条"
+                f"ClipMD · 监听中 · 今日已保存 {self._today_count} 条"
             )
 
     # --- 右键菜单 ---
@@ -107,14 +105,6 @@ class TrayManager:
 
         self._menu.addSeparator()
 
-        # 模式切换
-        mode = self._config.get("mode", "md")
-        self._mode_action = self._menu.addAction(
-            "智能模式" if mode == "md" else "MD模式",
-            self._toggle_mode,
-        )
-        self._update_mode_action_text()
-
         # 暂停/恢复
         self._pause_action = self._menu.addAction("", self._toggle_pause)
         self._update_pause_action_text()
@@ -136,21 +126,12 @@ class TrayManager:
             action = self._unsaved_menu.addAction("（空）")
             action.setEnabled(False)
             return
-        for i, (text, is_md) in enumerate(self._unsaved_queue):
-            title = extract_title(text, is_md)
-            prefix = "[MD] " if is_md else "[TXT] "
+        for text in self._unsaved_queue:
+            title = extract_title(text)
             action = self._unsaved_menu.addAction(
-                prefix + title,
-                lambda checked=False, t=text, m=is_md: self._save_from_queue(t, m),
+                title,
+                lambda checked=False, t=text: self._save_from_queue(t),
             )
-
-    def _update_mode_action_text(self) -> None:
-        """更新模式菜单项文字"""
-        mode = self._config.get("mode", "md")
-        if mode == "md":
-            self._mode_action.setText("切换到 智能模式")
-        else:
-            self._mode_action.setText("切换到 MD模式")
 
     def _update_pause_action_text(self) -> None:
         """更新暂停菜单项文字"""
@@ -177,16 +158,6 @@ class TrayManager:
         else:
             logger.warning("保存路径不存在: %s", save_path)
 
-    def _toggle_mode(self) -> None:
-        """切换工作模式"""
-        current = self._config.get("mode", "md")
-        new_mode = "smart" if current == "md" else "md"
-        self._config.set("mode", new_mode)
-        self._bus.mode_changed.emit(new_mode)
-        self._update_mode_action_text()
-        self._update_tooltip()
-        logger.info("模式切换: %s → %s", current, new_mode)
-
     def _toggle_pause(self) -> None:
         """暂停/恢复监听"""
         self._paused = not self._paused
@@ -207,12 +178,12 @@ class TrayManager:
             self._autostart_action.setChecked(True)
         self._config.set("auto_start", self._is_autostart_enabled())
 
-    def _save_from_queue(self, text: str, is_markdown: bool) -> None:
+    def _save_from_queue(self, text: str) -> None:
         """从未保存队列中保存某条"""
-        self._bus.save_requested.emit(text, is_markdown)
+        self._bus.save_requested.emit(text)
         # 从队列中移除
         try:
-            self._unsaved_queue.remove((text, is_markdown))
+            self._unsaved_queue.remove(text)
         except ValueError:
             pass
         self._rebuild_unsaved_menu()
@@ -232,9 +203,9 @@ class TrayManager:
 
     # --- 信号回调 ---
 
-    def _on_content_detected(self, text: str, is_markdown: bool) -> None:
+    def _on_content_detected(self, text: str) -> None:
         """新内容检测到，加入未保存队列"""
-        self._unsaved_queue.append((text, is_markdown))
+        self._unsaved_queue.append(text)
         self._rebuild_unsaved_menu()
 
     def _on_save_completed(self, file_path: str) -> None:
@@ -283,9 +254,9 @@ class TrayManager:
             return
         if not text.strip():
             return
-        # 强制保存为 Markdown
-        self._bus.save_requested.emit(text, True)
-        logger.info("快捷键触发强制保存为 .md")
+        # 保存为 Markdown
+        self._bus.save_requested.emit(text)
+        logger.info("快捷键触发保存为 .md")
 
     # --- 开机自启（注册表）---
 

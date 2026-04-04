@@ -1,4 +1,4 @@
-"""文件保存 - 文件命名、清洗、异步写入、MD/TXT 分流"""
+"""文件保存 - 文件命名、清洗、异步写入，统一存 .md"""
 
 import logging
 import re
@@ -21,25 +21,19 @@ RE_MD_SYMBOLS = re.compile(r"[#*_`>\[\]()!~\-]")
 RE_FIRST_HEADING = re.compile(r"^#{1,6}\s+(.+)", re.MULTILINE)
 
 
-def extract_title(text: str, is_markdown: bool) -> str:
+def extract_title(text: str) -> str:
     """提取文件名用的标题
 
-    MD 内容：优先取第一个 # 标题行，否则取正文前 10 字（去 MD 符号）
-    非 MD 内容：取正文前 10 字
+    优先取第一个 # 标题行，否则取正文前 10 字（去 MD 符号）
     """
-    if is_markdown:
-        m = RE_FIRST_HEADING.search(text)
-        if m:
-            title = m.group(1).strip()
-            return title[:10]
-        # 无标题，取正文前 10 字，去掉 Markdown 符号
-        cleaned = RE_MD_SYMBOLS.sub("", text)
-        cleaned = " ".join(cleaned.split())  # 合并换行和多余空格
-        return cleaned[:10]
-    else:
-        # 非 MD：合并换行和多余空格后取前 10 字
-        cleaned = " ".join(text.split())
-        return cleaned[:10]
+    m = RE_FIRST_HEADING.search(text)
+    if m:
+        title = m.group(1).strip()
+        return title[:10]
+    # 无标题，取正文前 10 字，去掉 Markdown 符号
+    cleaned = RE_MD_SYMBOLS.sub("", text)
+    cleaned = " ".join(cleaned.split())
+    return cleaned[:10]
 
 
 def _sanitize_filename(name: str) -> str:
@@ -66,27 +60,14 @@ def _resolve_duplicate(file_path: Path) -> Path:
         counter += 1
 
 
-def build_save_path(
-    save_root: str | Path, text: str, is_markdown: bool
-) -> Path:
-    """根据内容和类型构建完整的保存路径
-
-    MD → 根目录/.md，非 MD → clipboard/ 子目录/.txt
-    """
+def build_save_path(save_root: str | Path, text: str) -> Path:
+    """根据内容构建完整的保存路径，统一存 .md 到根目录"""
     root = Path(save_root)
-    title = extract_title(text, is_markdown)
+    title = extract_title(text)
     title = _sanitize_filename(title)
     today = date.today().isoformat()
-
-    if is_markdown:
-        filename = f"{today}_{title}.md"
-        file_path = root / filename
-    else:
-        clip_dir = root / "clipboard"
-        filename = f"{today}_{title}.txt"
-        file_path = clip_dir / filename
-
-    return _resolve_duplicate(file_path)
+    filename = f"{today}_{title}.md"
+    return _resolve_duplicate(root / filename)
 
 
 class SaveWorker(QThread):
@@ -102,7 +83,7 @@ class SaveWorker(QThread):
 
     def run(self) -> None:
         try:
-            # 确保目录存在（含 clipboard/ 子目录自动创建）
+            # 确保目录存在
             self._file_path.parent.mkdir(parents=True, exist_ok=True)
             # UTF-8 无 BOM，写入原始文本
             self._file_path.write_text(self._content, encoding="utf-8")
@@ -123,14 +104,14 @@ class FileSaver:
 
         self._bus.save_requested.connect(self._on_save_requested)
 
-    def _on_save_requested(self, text: str, is_markdown: bool) -> None:
+    def _on_save_requested(self, text: str) -> None:
         """收到保存请求，构建路径并启动异步写入"""
         save_root = self._config.get("save_path", "")
         if not save_root:
             self._bus.save_failed.emit("保存路径未设置")
             return
 
-        file_path = build_save_path(save_root, text, is_markdown)
+        file_path = build_save_path(save_root, text)
         logger.info("准备保存: %s", file_path.name)
 
         # 启动异步写入（保持引用防止被回收）

@@ -60,7 +60,6 @@ class BubbleWidget(QWidget):
 
         # 状态
         self._state = _State.IDLE
-        self._is_markdown: bool = True
         self._text: str = ""
         self._saved_path: str = ""
         self._hovered: bool = False
@@ -150,14 +149,13 @@ class BubbleWidget(QWidget):
 
     # --- 显示 ---
 
-    def _on_content_detected(self, text: str, is_markdown: bool) -> None:
+    def _on_content_detected(self, text: str) -> None:
         """收到新内容，弹出气泡"""
         # 同一时间只存在一个气泡：先关闭旧的
         if self.isVisible():
             self._close_immediately()
 
         self._text = text
-        self._is_markdown = is_markdown
         self._state = _State.IDLE
         self._saved_path = ""
         self._hovered = False
@@ -194,7 +192,7 @@ class BubbleWidget(QWidget):
 
         # 启动 3 秒倒计时
         self._timeout_timer.start(3000)
-        logger.info("气泡弹出，is_markdown=%s", is_markdown)
+        logger.info("气泡弹出")
 
     def _calc_position(self, screen) -> QPoint:
         """计算气泡位置：鼠标��下方偏移，带边缘碰撞检测"""
@@ -271,7 +269,7 @@ class BubbleWidget(QWidget):
             icon_text = "⚠"
             font_size = self._scaled(16)
         else:
-            icon_text = "M↓" if self._is_markdown else "T↓"
+            icon_text = "M↓"
             font_size = self._scaled(12)
 
         font = QFont("Segoe UI", font_size)
@@ -305,7 +303,7 @@ class BubbleWidget(QWidget):
         if event.button() == Qt.MouseButton.LeftButton:
             if self._state == _State.IDLE:
                 # 触发保存
-                self._bus.save_requested.emit(self._text, self._is_markdown)
+                self._bus.save_requested.emit(self._text)
             elif self._state == _State.SUCCESS and self._saved_path:
                 # 成功状态再次点击：打开文件
                 try:

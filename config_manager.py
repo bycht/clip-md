@@ -18,10 +18,8 @@ CONFIG_PATH: Path = CONFIG_DIR / "config.json"
 # 默认配置
 DEFAULT_CONFIG: dict[str, Any] = {
     "save_path": str(Path.home() / "Documents" / "ClipMD"),
-    "mode": "md",
     "auto_start": False,
     "paused": False,
-    "score_threshold": 4,
     "bubble_timeout_sec": 3,
     "hotkey": "ctrl+alt+m",
     "suppress_processes": ["Code.exe", "Typora.exe", "Obsidian.exe", "MarkText.exe"],

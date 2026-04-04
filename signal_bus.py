@@ -9,11 +9,11 @@ class SignalBus(QObject):
     # 剪贴板内容变化（原文）
     clipboard_changed = pyqtSignal(str)
 
-    # 检测到可保存内容（原文, 是否为 Markdown）
-    content_detected = pyqtSignal(str, bool)
+    # 检测到可保存内容（原文）
+    content_detected = pyqtSignal(str)
 
-    # 用户确认保存（原文, 是否为 Markdown）
-    save_requested = pyqtSignal(str, bool)
+    # 用户确认保存（原文）
+    save_requested = pyqtSignal(str)
 
     # 保存成功（文件路径）
     save_completed = pyqtSignal(str)
@@ -23,9 +23,6 @@ class SignalBus(QObject):
 
     # 配置变更（完整配置字典）
     config_changed = pyqtSignal(dict)
-
-    # 模式切换（"md" / "smart"）
-    mode_changed = pyqtSignal(str)
 
     # 暂停/恢复切换（True=暂停）
     pause_toggled = pyqtSignal(bool)

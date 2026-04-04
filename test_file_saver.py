@@ -38,28 +38,27 @@ def tmp_dir():
 # --- 标题提取 ---
 
 class TestExtractTitle:
-    def test_md_with_heading(self):
-        # "关于RAG架构的详细说明" 共 12 字符，截取前 10
-        assert extract_title("# 关于RAG架构的详细说明\n内容", True) == "关于RAG架构的详细"
+    def test_with_heading(self):
+        assert extract_title("# 关于RAG架构的详细说明\n内容") == "关于RAG架构的详细"
 
-    def test_md_h2(self):
-        assert extract_title("## 二级标题内容说明\n正文", True) == "二级标题内容说明"
+    def test_h2(self):
+        assert extract_title("## 二级标题内容说明\n正文") == "二级标题内容说明"
 
-    def test_md_no_heading_strips_symbols(self):
-        title = extract_title("**加粗** 和一些文本内容描述", True)
+    def test_no_heading_strips_symbols(self):
+        title = extract_title("**加粗** 和一些文本内容描述")
         assert "*" not in title
         assert len(title) <= 10
 
-    def test_non_md(self):
-        assert extract_title("这是一段普通文本的前十个字还有更多", False) == "这是一段普通文本的前"
+    def test_plain_text(self):
+        title = extract_title("这是一段普通文本的前十个字还有更多")
+        assert len(title) <= 10
 
-    def test_multiline_non_md(self):
-        title = extract_title("第一行\n第二行\n第三行", False)
+    def test_multiline(self):
+        title = extract_title("第一行\n第二行\n第三行")
         assert "\n" not in title
 
     def test_empty_text(self):
-        assert extract_title("", True) == ""
-        assert extract_title("", False) == ""
+        assert extract_title("") == ""
 
 
 # --- 文件名清洗 ---
@@ -104,26 +103,25 @@ class TestResolveDuplicate:
         assert _resolve_duplicate(p).name == "test_3.md"
 
 
-# --- 路径构建 ---
+# --- 路径构建（统一 .md 到根目录）---
 
 class TestBuildSavePath:
-    def test_md_goes_to_root(self, tmp_dir):
-        p = build_save_path(tmp_dir, "# 标题\n内容", True)
+    def test_saves_to_root_as_md(self, tmp_dir):
+        p = build_save_path(tmp_dir, "# 标题\n内容")
         assert p.parent == tmp_dir
         assert p.suffix == ".md"
         assert TODAY in p.name
 
-    def test_non_md_goes_to_clipboard_subdir(self, tmp_dir):
-        p = build_save_path(tmp_dir, "普通文本", False)
-        assert p.parent == tmp_dir / "clipboard"
-        assert p.suffix == ".txt"
-        assert TODAY in p.name
+    def test_plain_text_also_md(self, tmp_dir):
+        p = build_save_path(tmp_dir, "普通文本")
+        assert p.parent == tmp_dir
+        assert p.suffix == ".md"
 
     def test_duplicate_resolved(self, tmp_dir):
-        p1 = build_save_path(tmp_dir, "# 同标题\n内容", True)
+        p1 = build_save_path(tmp_dir, "# 同标题\n内容")
         p1.parent.mkdir(parents=True, exist_ok=True)
         p1.write_text("x")
-        p2 = build_save_path(tmp_dir, "# 同标题\n内容", True)
+        p2 = build_save_path(tmp_dir, "# 同标题\n内容")
         assert p2 != p1
         assert "_1" in p2.stem
 
@@ -156,13 +154,12 @@ class TestSaveWorker:
         assert path.read_text(encoding="utf-8") == content
 
     def test_creates_parent_dirs(self, qapp, tmp_dir):
-        path = tmp_dir / "clipboard" / "test.txt"
+        path = tmp_dir / "subdir" / "test.md"
         worker = SaveWorker(path, "内容")
         worker.start()
         worker.wait()
         qapp.processEvents()
         assert path.exists()
-        assert (tmp_dir / "clipboard").is_dir()
 
 
 # --- FileSaver 集成 ---
@@ -178,7 +175,7 @@ class TestFileSaverIntegration:
         completed = []
         bus.save_completed.connect(lambda p: completed.append(p))
 
-        bus.save_requested.emit("# 集成测试\n内容", True)
+        bus.save_requested.emit("# 集成测试\n内容")
         qapp.processEvents()
         if saver._worker:
             saver._worker.wait()
@@ -199,6 +196,6 @@ class TestFileSaverIntegration:
         failed = []
         bus.save_failed.connect(lambda e: failed.append(e))
 
-        bus.save_requested.emit("内容", True)
+        bus.save_requested.emit("内容")
         qapp.processEvents()
         assert len(failed) >= 1

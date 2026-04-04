@@ -7,7 +7,6 @@ import logging
 from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import QApplication
 
-from markdown_detector import is_code_only, score_markdown
 from signal_bus import get_signal_bus
 
 logger = logging.getLogger(__name__)
@@ -63,7 +62,6 @@ class ClipboardMonitor:
 
         # 监听信号总线
         self._bus.pause_toggled.connect(self._on_pause_toggled)
-        self._bus.mode_changed.connect(self._on_mode_changed)
         self._bus.save_completed.connect(self._on_save_completed)
 
     def start(self) -> None:
@@ -141,7 +139,7 @@ class ClipboardMonitor:
         self._process_text(text or "")
 
     def _process_text(self, text: str) -> None:
-        """处理剪贴板文本：去重、智能抑制、打分、发信号"""
+        """处理剪贴板文本：去重、智能抑制、发信号"""
         # 内容 diff 去重
         if text == self._last_text:
             return
@@ -151,11 +149,11 @@ class ClipboardMonitor:
         if not text.strip():
             return
 
-        # 与上次已保存内容相同，跳过（两种模式均生效）
+        # 与上次已保存内容相同，跳过
         if text == self._last_saved_text:
             return
 
-        # 智能抑制：前台进程在白名单中则跳过
+        # 智能抑制：前台进程在白名单��则跳过
         suppress_list = self._config.get("suppress_processes", [])
         if suppress_list:
             fg_process = _get_foreground_process_name()
@@ -163,39 +161,13 @@ class ClipboardMonitor:
                 logger.debug("智能抑制：前台进程 %s 在白名单中，跳过", fg_process)
                 return
 
-        # Markdown 打分（始终运行）
-        threshold = self._config.get("score_threshold", 4)
-        result = score_markdown(text, threshold=threshold)
-        is_md = result.is_markdown
-
-        # 根据模式决定是否 emit
-        mode = self._config.get("mode", "md")
-
-        if mode == "md":
-            # MD 模式：仅 Markdown 内容触发
-            if not is_md:
-                return
-            # 防误触：纯代码片段不触发
-            if is_code_only(result):
-                logger.debug("MD 模式下纯代码片段，跳过")
-                return
-            # 防误触：短文本不触发
-            if len(text) < 30:
-                logger.debug("MD 模式下文本过短（<%d 字符），跳过", 30)
-                return
-        # 智能模式：所有内容都触发，is_md 区分图标和存储路径
-
-        self._bus.content_detected.emit(text, is_md)
-        logger.info("检测到内容，is_markdown=%s，score=%d", is_md, result.score)
+        self._bus.content_detected.emit(text)
+        logger.info("检测到剪贴板内容变化")
 
     def _on_pause_toggled(self, paused: bool) -> None:
         """暂停/恢复"""
         self._paused = paused
         logger.info("监听%s", "已暂停" if paused else "已恢复")
-
-    def _on_mode_changed(self, mode: str) -> None:
-        """模式切换时不需要特殊处理，_process_text 每次实时读取 config"""
-        logger.info("模式切换为: %s", mode)
 
     def _on_save_completed(self, file_path: str) -> None:
         """保存成功后记录已保存内容，用于重复内容检测"""
