@@ -23,7 +23,7 @@ RAG 架构将检索和生成结合起来，大幅提升了问答系统的准确�
         result = generate_filename(text)
         # 必须以 .md 结尾
         self.assertTrue(result.endswith(".md"), f"文件名应以 .md 结尾: {result}")
-        # 去掉后缀后应该包含下划线（两个关键词拼接）
+        # 去掉后缀后应该包含下划线（多个关键词拼接）
         stem = result[:-3]
         self.assertIn("_", stem, f"关键词应以下划线连接: {result}")
         # 不应包含非法字符
@@ -79,7 +79,7 @@ OAuth tokens are used to authenticate API requests securely.
         original = keyword_extractor.extract_keywords
 
         # 让 extract_keywords 总是返回空列表
-        keyword_extractor.extract_keywords = lambda text, count=2: []
+        keyword_extractor.extract_keywords = lambda text, count=4: []
         try:
             text = "这是一段有意义的中文文本用来测试前十个字的提取效果"
             result = generate_filename(text)

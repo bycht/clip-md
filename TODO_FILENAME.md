@@ -3,7 +3,7 @@
 ## Phase 1：关键词提取核心
 
 ### keyword_extractor.py（新建）
-- [x] 创建 extract_keywords(text: str, count: int = 2) → list[str] 函数
+- [x] 创建 extract_keywords(text: str, count: int = 4) → list[str] 函数
 - [x] 创建 **warmup()** 函数：封装 `jieba.initialize()`，try/except 捕获失败 log warning，不崩溃。外部模块调用此函数预热，不直接 import jieba
 - [x] **整个 extract_keywords 函数包裹 try/except**：任何异常（jieba 崩溃等）捕获后 log warning，返回空列表走 fallback
 - [x] **输入截断**：只取 text 前 500 字参与提取，避免超长文本性能问题
@@ -42,7 +42,7 @@
 
 ### filename_generator.py（新建）
 - [x] 创建 generate_filename(text: str) → str 函数，返回完整文件名（含 .md 后缀）
-- [x] 调用 keyword_extractor.extract_keywords(text, 2)
+- [x] 调用 keyword_extractor.extract_keywords(text, 4)
 - [x] **三级 fallback 链全部封装在此模块内**：
   - 关键词非空 → 拼接为 `关键词1_关键词2.md`
   - 关键词为空 → fallback 到正文前 10 字 `.md`（内部实现 extract_first_10_chars 辅助函数）

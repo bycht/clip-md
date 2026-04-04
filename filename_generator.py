@@ -129,7 +129,7 @@ def generate_filename(text: str) -> str:
         完整文件名字符串，如 "RAG架构_BM25检索.md"
     """
     # --- 第 1 级：关键词提取 ---
-    keywords = extract_keywords(text, 2)
+    keywords = extract_keywords(text, 4)
     if keywords:
         raw_name = "_".join(keywords)
         cleaned = clean_filename(raw_name)

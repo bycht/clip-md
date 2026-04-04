@@ -251,7 +251,7 @@ def warmup() -> None:
         logger.warning("jieba 预热失败（不影响运行）: %s", e)
 
 
-def extract_keywords(text: str, count: int = 2) -> list[str]:
+def extract_keywords(text: str, count: int = 4) -> list[str]:
     """从文本中提取关键词
 
     Args:

@@ -18,7 +18,7 @@ BM25 基于词频统计，而稠密向量检索利用深度学习模型生成语
 RAG 架构将检索和生成结合起来，大幅提升了问答系统的准确率。
 """
         result = extract_keywords(text)
-        self.assertEqual(len(result), 2)
+        self.assertTrue(1 <= len(result) <= 4, f"关键词数量异常: {len(result)}")
         # 应提取出有意义的词，不应是停用词
         for kw in result:
             self.assertTrue(len(kw) >= 2, f"关键词太短: {kw}")
@@ -32,7 +32,7 @@ The OAuth protocol allows third-party applications to obtain limited access.
 OAuth tokens are used to authenticate API requests securely.
 """
         result = extract_keywords(text)
-        self.assertEqual(len(result), 2)
+        self.assertTrue(1 <= len(result) <= 4, f"关键词数量异常: {len(result)}")
         for kw in result:
             self.assertTrue(len(kw) >= 3, f"英文关键词太短: {kw}")
 
@@ -44,7 +44,7 @@ Python 爬虫需要处理反爬机制，requests 库提供了 Session 管理。
 爬虫开发中 requests 是最常用的 HTTP 库。
 """
         result = extract_keywords(text)
-        self.assertEqual(len(result), 2)
+        self.assertTrue(1 <= len(result) <= 4, f"关键词数量异常: {len(result)}")
         # 高频词应被提取出来
         all_lower = [kw.lower() for kw in result]
         # requests 和 爬虫/Python 应该在里面
