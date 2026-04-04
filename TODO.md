@@ -101,9 +101,9 @@
 - [x] 暂停状态灰色变体图标
 
 ### requirements.txt
-- [ ] PyQt6
-- [ ] pywin32
-- [ ] keyboard
+- [x] PyQt6
+- [x] pywin32
+- [x] keyboard
 
 ---
 
