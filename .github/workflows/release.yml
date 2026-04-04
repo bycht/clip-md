@@ -1,0 +1,95 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: ClipMD.exe
+          - os: macos-latest
+            artifact: ClipMD
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # Windows：安装全部依赖（含 pywin32）
+      - name: Install dependencies (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          pip install PyQt6 pywin32 keyboard jieba pyinstaller
+
+      # macOS：跳过 pywin32（Windows 专属）
+      - name: Install dependencies (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          pip install PyQt6 keyboard jieba pyinstaller
+
+      # Windows：用现有 spec 文件打包
+      - name: Build (Windows)
+        if: runner.os == 'Windows'
+        run: pyinstaller ClipMD.spec --noconfirm
+
+      # macOS：命令行打包（不用 spec，spec 里有 Windows 专属配置）
+      - name: Build (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          pyinstaller \
+            --onefile \
+            --noconsole \
+            --collect-data jieba \
+            --name ClipMD \
+            --exclude-module matplotlib \
+            --exclude-module numpy \
+            --exclude-module pandas \
+            --exclude-module scipy \
+            --exclude-module PIL \
+            --exclude-module tkinter \
+            --exclude-module unittest \
+            --exclude-module pytest \
+            main.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClipMD-${{ runner.os }}
+          path: dist/${{ matrix.artifact }}
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: List artifacts
+        run: find artifacts -type f
+
+      # 重命名 macOS 产物，避免和 Windows 同名冲突
+      - name: Rename macOS binary
+        run: mv artifacts/ClipMD-macOS/ClipMD artifacts/ClipMD-macOS/ClipMD-macOS
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/ClipMD-Windows/ClipMD.exe
+            artifacts/ClipMD-macOS/ClipMD-macOS
+          generate_release_notes: true
