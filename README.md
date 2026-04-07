@@ -1,5 +1,7 @@
 # ClipMD
 
+[![Python](https://img.shields.io/badge/Python-3.10+-blue)](https://www.python.org) ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-lightgrey) [![Release](https://img.shields.io/github/v/release/fluten/ClipMD)](https://github.com/fluten/ClipMD/releases) [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
+
 Cross-platform system tray tool that detects clipboard content and lets you save it as `.md` files with a single click on a mouse-side bubble.
 
 **[简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)**
@@ -96,7 +98,3 @@ Pre-built binaries include all runtime dependencies — no Python installation r
 - Platform-specific: pywin32 (Windows), fcntl (macOS / Linux)
 - GitHub Actions CI for dual-platform builds
 - PyInstaller packaging
-
-## License
-
-MIT License

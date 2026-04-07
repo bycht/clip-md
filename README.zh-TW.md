@@ -1,5 +1,7 @@
 # ClipMD
 
+[![Python](https://img.shields.io/badge/Python-3.10+-blue)](https://www.python.org) ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-lightgrey) [![Release](https://img.shields.io/github/v/release/fluten/ClipMD)](https://github.com/fluten/ClipMD/releases) [![License](https://img.shields.io/badge/License-MIT-green)](./LICENSE)
+
 跨平臺系統托盤工具，自動檢測剪貼簿內容，滑鼠旁彈出氣泡一鍵儲存為 `.md` 檔案。支援 Windows 和 macOS。
 
 **[English](README.md) · [简体中文](README.zh-CN.md)**
@@ -96,7 +98,3 @@ pyinstaller --onefile --noconsole --collect-data jieba --name ClipMD main.py
 - 平臺專屬：pywin32（Windows）、fcntl（macOS/Linux）
 - GitHub Actions 自動構建雙平臺
 - PyInstaller 打包
-
-## 許可
-
-MIT License
