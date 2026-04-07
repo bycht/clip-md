@@ -20,6 +20,10 @@ from PyQt6.QtWidgets import QApplication
 
 app = QApplication.instance() or QApplication(sys.argv)
 
+# 初始化 i18n（用 zh_CN 以便后续测试可断言中文字符串）
+import i18n
+i18n.init("zh_CN")
+
 from tray_guide import TrayGuide
 
 
@@ -115,13 +119,18 @@ class TestContent(unittest.TestCase):
         self.guide.show_guide()
         self.guide.repaint()
 
-    def test_text_in_source_code(self):
+    def test_text_uses_i18n(self):
+        """paintEvent 通过 i18n.tr() 取出标题/副标题，并不含 emoji"""
         import inspect
         source = inspect.getsource(TrayGuide.paintEvent)
-        self.assertIn("ClipMD 已在托盘待命", source)
-        self.assertIn("右键托盘图标可查看更多选项", source)
+        # 走 i18n key 而非硬编码字面量
+        self.assertIn('tr("tray_guide.title")', source)
+        self.assertIn('tr("tray_guide.subtitle")', source)
         # 不含 emoji
         self.assertNotIn("\u2728", source)
+        # 翻译值本身存在（zh_CN 已在模块顶部初始化）
+        self.assertEqual(i18n.tr("tray_guide.title"), "ClipMD 已在托盘待命")
+        self.assertEqual(i18n.tr("tray_guide.subtitle"), "右键托盘图标可查看更多选项")
 
     def test_close_button_drawn(self):
         """源码中绘制了 × 关闭按钮"""

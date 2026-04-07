@@ -13,6 +13,7 @@ from PyQt6.QtWidgets import (
 )
 
 from config_manager import DEFAULT_CONFIG
+from i18n import tr
 from theme_utils import enable_acrylic, is_dark_theme
 
 
@@ -170,13 +171,13 @@ class WelcomeDialog(QDialog):
         layout.setSpacing(12)
 
         # 标题
-        title = QLabel("欢迎使用 ClipMD")
+        title = QLabel(tr("welcome.title"))
         title.setObjectName("title")
         title.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(title)
 
         # 说明
-        desc = QLabel("自动检测剪贴板内容，一键保存为本地文件。\n请选择文件保存位置：")
+        desc = QLabel(tr("welcome.description"))
         desc.setObjectName("desc")
         desc.setAlignment(Qt.AlignmentFlag.AlignCenter)
         desc.setWordWrap(True)
@@ -189,12 +190,12 @@ class WelcomeDialog(QDialog):
         btn_layout.setSpacing(12)
 
         default_path = DEFAULT_CONFIG["save_path"]
-        btn_default = QPushButton("使用默认路径")
+        btn_default = QPushButton(tr("welcome.btn_default"))
         btn_default.setToolTip(default_path)
         btn_default.clicked.connect(lambda: self._accept_path(default_path))
         btn_layout.addWidget(btn_default)
 
-        btn_choose = QPushButton("选择保存文件夹")
+        btn_choose = QPushButton(tr("welcome.btn_choose"))
         btn_choose.setObjectName("primary")
         btn_choose.clicked.connect(self._choose_folder)
         btn_layout.addWidget(btn_choose)
@@ -203,7 +204,7 @@ class WelcomeDialog(QDialog):
 
     def _choose_folder(self) -> None:
         """打开文件夹选择器"""
-        path = QFileDialog.getExistingDirectory(self, "选择保存文件夹")
+        path = QFileDialog.getExistingDirectory(self, tr("welcome.dialog_choose_folder"))
         if path:
             self._accept_path(path)
 

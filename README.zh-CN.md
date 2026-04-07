@@ -2,7 +2,7 @@
 
 跨平台系统托盘工具，自动检测剪贴板内容，鼠标旁弹出气泡一键保存为 `.md` 文件。支持 Windows 和 macOS。
 
-**[English](README.md)**
+**[English](README.md) · [繁體中文](README.zh-TW.md)**
 
 ## 功能
 

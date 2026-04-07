@@ -15,6 +15,7 @@ from PyQt6.QtCore import (
 from PyQt6.QtGui import QColor, QFont, QGuiApplication, QPainter, QPen
 from PyQt6.QtWidgets import QWidget
 
+from i18n import tr
 from theme_utils import enable_acrylic, is_dark_theme
 
 logger = logging.getLogger(__name__)
@@ -171,7 +172,7 @@ class TrayGuide(QWidget):
         painter.drawText(
             QRect(16, 16, w - 48, 28),
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
-            "ClipMD 已在托盘待命",
+            tr("tray_guide.title"),
         )
 
         # 副标题
@@ -182,7 +183,7 @@ class TrayGuide(QWidget):
         painter.drawText(
             QRect(16, 48, w - 32, 24),
             Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
-            "右键托盘图标可查看更多选项",
+            tr("tray_guide.subtitle"),
         )
 
         # 关闭按钮 ×

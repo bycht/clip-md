@@ -24,6 +24,9 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "bubble_timeout_sec": 3,
     "hotkey": "ctrl+alt+m",
     "suppress_processes": ["Code.exe", "Typora.exe", "Obsidian.exe", "MarkText.exe"],
+    # 界面语言："auto" / "en" / "zh_CN" / "zh_TW"
+    # auto 时根据系统 locale 自动检测，由 i18n 模块解析
+    "language": "auto",
 }
 
 

@@ -6,6 +6,7 @@ from pathlib import Path
 from PyQt6.QtCore import QThread, pyqtSignal
 
 from filename_generator import generate_filename
+from i18n import tr
 from signal_bus import get_signal_bus
 
 logger = logging.getLogger(__name__)
@@ -74,7 +75,7 @@ class FileSaver:
         """收到保存请求，构建路径并启动异步写入"""
         save_root = self._config.get("save_path", "")
         if not save_root:
-            self._bus.save_failed.emit("保存路径未设置")
+            self._bus.save_failed.emit(tr("file_saver.error_no_save_path"))
             return
 
         file_path = build_save_path(save_root, text)

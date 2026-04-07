@@ -30,32 +30,42 @@ def _setup_logging() -> None:
 
 def main() -> None:
     """主函数"""
-    # 高 DPI 适配（必须在 QApplication 之前设置）
-    QApplication.setHighDpiScaleFactorRoundingPolicy(
-        Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
-    )
-
-    app = QApplication(sys.argv)
-    app.setQuitOnLastWindowClosed(False)  # 无主窗口，托盘常驻
-
-    # 单实例守护（跨平台）
-    from platform_utils import ensure_single_instance
-    if not ensure_single_instance():
-        QMessageBox.information(None, "ClipMD", "ClipMD 已在运行")
-        sys.exit(0)
-
-    # 日志初始化
+    # 1. 日志（不依赖 Qt，最先初始化以捕获所有早期事件）
     _setup_logging()
     logger = logging.getLogger(__name__)
     logger.info("ClipMD 启动")
 
-    # 实例化配置管理器
+    # 2. 高 DPI 适配（必须在 QApplication 之前设置）
+    QApplication.setHighDpiScaleFactorRoundingPolicy(
+        Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
+    )
+
+    # 3. QApplication
+    app = QApplication(sys.argv)
+    app.setQuitOnLastWindowClosed(False)  # 无主窗口，托盘常驻
+
+    # 4. 提前加载配置以读取语言偏好（i18n 需要在任何 UI 之前初始化）
     from config_manager import ConfigManager
     config_mgr = ConfigManager()
+    existing_config = config_mgr.load()
+    user_language = (
+        existing_config.get("language", "auto") if existing_config else "auto"
+    )
 
-    # 首次启动检测
+    # 5. 初始化 i18n（必须在任何用户可见的 UI 字符串之前）
+    import i18n
+    i18n.init(user_language)
+    from i18n import tr
+
+    # 6. 单实例守护（跨平台）
+    from platform_utils import ensure_single_instance
+    if not ensure_single_instance():
+        QMessageBox.information(None, "ClipMD", tr("main.already_running"))
+        sys.exit(0)
+
+    # 7. 首次启动检测
     tray_guide = None  # 引导气泡引用，防止被垃圾回收
-    if config_mgr.load() is None:
+    if existing_config is None:
         from welcome_dialog import WelcomeDialog
         dlg = WelcomeDialog(config_mgr)
         result = dlg.exec()

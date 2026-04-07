@@ -2,7 +2,7 @@
 
 Cross-platform system tray tool that detects clipboard content and lets you save it as `.md` files with a single click on a mouse-side bubble.
 
-**[中文文档](README.zh-CN.md)**
+**[简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)**
 
 ## Features
 

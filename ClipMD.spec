@@ -17,6 +17,7 @@ a = Analysis(
     binaries=[],
     datas=[
         (str(project_dir / 'assets' / '*.ico'), 'assets'),
+        (str(project_dir / 'translations' / '*.json'), 'translations'),
     ] + jieba_datas,
     hiddenimports=[
         'keyboard',

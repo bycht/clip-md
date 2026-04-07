@@ -1,0 +1,35 @@
+{
+  "main": {
+    "already_running": "ClipMD is already running"
+  },
+  "welcome": {
+    "title": "Welcome to ClipMD",
+    "description": "Automatically detect clipboard content and save it as a local file with one click.\nChoose where files will be saved:",
+    "btn_default": "Use default path",
+    "btn_choose": "Choose folder...",
+    "dialog_choose_folder": "Choose save folder"
+  },
+  "tray": {
+    "tooltip_paused": "ClipMD · Paused",
+    "tooltip_monitoring": "ClipMD · Monitoring · {count} saved today",
+    "menu_set_save_path": "Set save folder...",
+    "menu_open_save_folder": "Open save folder",
+    "menu_unsaved": "Recently unsaved",
+    "menu_unsaved_empty": "(empty)",
+    "menu_pause": "Pause monitoring",
+    "menu_resume": "Resume monitoring",
+    "menu_autostart": "Launch at startup",
+    "menu_language": "Language",
+    "menu_exit": "Exit",
+    "dialog_choose_folder": "Choose save folder",
+    "language_changed_title": "Language Changed",
+    "language_changed_message": "The new language will take effect the next time ClipMD starts."
+  },
+  "tray_guide": {
+    "title": "ClipMD is ready in the tray",
+    "subtitle": "Right-click the tray icon for more options"
+  },
+  "file_saver": {
+    "error_no_save_path": "Save path is not set"
+  }
+}

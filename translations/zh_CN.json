@@ -1,0 +1,35 @@
+{
+  "main": {
+    "already_running": "ClipMD 已在运行"
+  },
+  "welcome": {
+    "title": "欢迎使用 ClipMD",
+    "description": "自动检测剪贴板内容，一键保存为本地文件。\n请选择文件保存位置：",
+    "btn_default": "使用默认路径",
+    "btn_choose": "选择保存文件夹",
+    "dialog_choose_folder": "选择保存文件夹"
+  },
+  "tray": {
+    "tooltip_paused": "ClipMD · 已暂停",
+    "tooltip_monitoring": "ClipMD · 监听中 · 今日已保存 {count} 条",
+    "menu_set_save_path": "设置保存路径...",
+    "menu_open_save_folder": "打开保存文件夹",
+    "menu_unsaved": "最近未保存",
+    "menu_unsaved_empty": "（空）",
+    "menu_pause": "暂停监听",
+    "menu_resume": "恢复监听",
+    "menu_autostart": "开机自启",
+    "menu_language": "语言",
+    "menu_exit": "退出",
+    "dialog_choose_folder": "选择保存文件夹",
+    "language_changed_title": "语言已切换",
+    "language_changed_message": "新语言将在下次启动 ClipMD 后生效。"
+  },
+  "tray_guide": {
+    "title": "ClipMD 已在托盘待命",
+    "subtitle": "右键托盘图标可查看更多选项"
+  },
+  "file_saver": {
+    "error_no_save_path": "保存路径未设置"
+  }
+}

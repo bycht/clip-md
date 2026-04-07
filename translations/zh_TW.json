@@ -1,0 +1,35 @@
+{
+  "main": {
+    "already_running": "ClipMD 已在執行"
+  },
+  "welcome": {
+    "title": "歡迎使用 ClipMD",
+    "description": "自動檢測剪貼簿內容，一鍵儲存為本地檔案。\n請選擇檔案儲存位置：",
+    "btn_default": "使用預設路徑",
+    "btn_choose": "選擇儲存資料夾",
+    "dialog_choose_folder": "選擇儲存資料夾"
+  },
+  "tray": {
+    "tooltip_paused": "ClipMD · 已暫停",
+    "tooltip_monitoring": "ClipMD · 監聽中 · 今日已儲存 {count} 條",
+    "menu_set_save_path": "設定儲存路徑...",
+    "menu_open_save_folder": "開啟儲存資料夾",
+    "menu_unsaved": "最近未儲存",
+    "menu_unsaved_empty": "（空）",
+    "menu_pause": "暫停監聽",
+    "menu_resume": "恢復監聽",
+    "menu_autostart": "開機自啟",
+    "menu_language": "語言",
+    "menu_exit": "退出",
+    "dialog_choose_folder": "選擇儲存資料夾",
+    "language_changed_title": "語言已切換",
+    "language_changed_message": "新語言將在下次啟動 ClipMD 後生效。"
+  },
+  "tray_guide": {
+    "title": "ClipMD 已在托盤待命",
+    "subtitle": "右鍵托盤圖示可檢視更多選項"
+  },
+  "file_saver": {
+    "error_no_save_path": "儲存路徑未設定"
+  }
+}

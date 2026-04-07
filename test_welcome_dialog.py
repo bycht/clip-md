@@ -10,6 +10,10 @@ from PyQt6.QtWidgets import QApplication, QFrame, QPushButton
 
 app = QApplication.instance() or QApplication(sys.argv)
 
+# 初始化 i18n（用 zh_CN 以便后续测试可断言中文字符串）
+import i18n
+i18n.init("zh_CN")
+
 from welcome_dialog import WelcomeDialog, _DARK_STYLE, _LIGHT_STYLE
 
 
@@ -266,14 +270,15 @@ class TestUIContent(unittest.TestCase):
     def test_button_texts(self):
         buttons = self.dlg.findChildren(QPushButton)
         texts = {b.text() for b in buttons}
-        self.assertIn("使用默认路径", texts)
-        self.assertIn("选择保存文件夹", texts)
+        # i18n 已在模块顶部初始化为 zh_CN，断言对应的翻译值
+        self.assertIn(i18n.tr("welcome.btn_default"), texts)
+        self.assertIn(i18n.tr("welcome.btn_choose"), texts)
 
     def test_primary_button_has_object_name(self):
         buttons = self.dlg.findChildren(QPushButton)
         primary = [b for b in buttons if b.objectName() == "primary"]
         self.assertEqual(len(primary), 1)
-        self.assertEqual(primary[0].text(), "选择保存文件夹")
+        self.assertEqual(primary[0].text(), i18n.tr("welcome.btn_choose"))
 
     def test_no_extra_frames(self):
         """不应有多余的 QFrame（防止按钮间伪影）"""

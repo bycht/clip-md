@@ -106,8 +106,12 @@ class TestDefaultConfig:
             "save_path", "auto_start", "paused",
             "bubble_timeout_sec",
             "hotkey", "suppress_processes",
+            "language",
         }
         assert set(cm.DEFAULT_CONFIG.keys()) == expected
 
     def test_default_bubble_timeout(self):
         assert cm.DEFAULT_CONFIG["bubble_timeout_sec"] == 3
+
+    def test_default_language_is_auto(self):
+        assert cm.DEFAULT_CONFIG["language"] == "auto"
