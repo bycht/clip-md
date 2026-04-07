@@ -98,3 +98,29 @@ pyinstaller --onefile --noconsole --collect-data jieba --name ClipMD main.py
 - 平臺專屬：pywin32（Windows）、fcntl（macOS/Linux）
 - GitHub Actions 自動構建雙平臺
 - PyInstaller 打包
+
+## 版本記錄
+
+### v1.2.0 (2026-04-07)
+- i18n 國際化：新增英文 / 簡體中文 / 繁體中文三語支援
+- 首次啟動自動跟隨系統語言
+- 托盤選單 Language 子選單可手動切換（重啟後生效）
+- 新增 `README.zh-TW.md` 繁體中文文件
+
+### v1.1.0 (2026-04-04)
+- 新增 macOS 支援，新增 `platform_utils` 平臺抽象層
+- GitHub Actions CI 推 tag 自動構建 Windows + macOS 雙平臺
+- README 國際化：英文版作為預設，中文版移至 `README.zh-CN.md`
+
+### v1.0.1 (2026-04-04)
+- 智慧關鍵詞檔名：基於 jieba 分詞自動提取 4 個關鍵詞拼接
+- 三級 fallback：關鍵詞 → 正文前 10 字 → 時間戳
+- 自動去噪：過濾 Markdown 符號、對話廢話字首、URL、emoji
+- 檔名清洗：移除非法字元、50 字元截斷、連續下劃線合併
+
+### v1.0.0 (2026-04-04)
+- 剪貼簿監聽，滑鼠旁彈出氣泡一鍵儲存為 `.md`
+- 智慧抑制：在 VS Code / Typora / Obsidian 等編輯器中複製時不彈氣泡
+- 全域快捷鍵 `Ctrl+Alt+M` 強制儲存
+- 系統托盤常駐，右鍵選單管理設定
+- 深色 / 淺色主題自動跟隨系統、高 DPI 適配、開機自啟

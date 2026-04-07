@@ -98,3 +98,29 @@ Pre-built binaries include all runtime dependencies — no Python installation r
 - Platform-specific: pywin32 (Windows), fcntl (macOS / Linux)
 - GitHub Actions CI for dual-platform builds
 - PyInstaller packaging
+
+## Changelog
+
+### v1.2.0 (2026-04-07)
+- Internationalization: English / Simplified Chinese / Traditional Chinese
+- Auto-detects system language on first launch
+- Language switcher in the tray menu (takes effect after restart)
+- Added `README.zh-TW.md` (Traditional Chinese)
+
+### v1.1.0 (2026-04-04)
+- macOS support via the new `platform_utils` abstraction layer
+- GitHub Actions CI auto-builds Windows + macOS binaries on tag push
+- README internationalized: English as default, Chinese moved to `README.zh-CN.md`
+
+### v1.0.1 (2026-04-04)
+- Smart filename generation using jieba keyword extraction (4 keywords joined by underscores)
+- Three-tier fallback: keywords → first 10 characters → timestamp
+- Auto-denoising: filters Markdown symbols, conversational filler prefixes, URLs, emoji
+- Filename sanitization: illegal character removal, 50-char truncation, consecutive underscore merging
+
+### v1.0.0 (2026-04-04)
+- Clipboard monitoring with mouse-side bubble for one-click save as `.md`
+- Smart suppression in VS Code / Typora / Obsidian and other editors
+- Global hotkey `Ctrl+Alt+M` to force-save current clipboard
+- System tray with right-click menu for settings
+- Auto dark / light theme following the system, high DPI support, launch at startup
