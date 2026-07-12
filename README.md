@@ -34,15 +34,15 @@ AI responses · research notes · code explanations · any text worth keeping
 
 <br>
 
-[🆕 What's New](#-whats-new) · [⚡ Install](#-install) · [🚀 Usage](#-usage) · [✨ Demo](#-demo) · [🧠 Naming](#-smart-filenames) · [🔧 Features](#-features) · [📂 Structure](#-project-structure) · [⚠ Notes](#-notes)
+[📣 What's New](#-whats-new) · [⚡ Install](#-install) · [🚀 Usage](#-usage) · [✨ Demo](#-demo) · [🧠 Naming](#-smart-filenames) · [🔧 Features](#-features) · [📂 Structure](#-project-structure) · [📌 Notes](#-notes)
 
-[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**繁體中文**](README.zh-TW.md)
+[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**繁體中文**](README.zh-TW.md) · [**Español**](README.es.md) · [**Deutsch**](README.de.md) · [**日本語**](README.ja.md) · [**Русский**](README.ru.md) · [**Português**](README.pt.md) · [**한국어**](README.ko.md)
 
 </div>
 
 ---
 
-## 🆕 What's new
+## 📣 What's new
 
 ### v1.2.0 — clip-md now speaks three languages
 
@@ -277,7 +277,7 @@ Build output is written to `dist/`. Tagged pushes trigger the repository's Windo
 
 ---
 
-## ⚠ Notes
+## 📌 Notes
 
 - Windows and macOS Apple Silicon are the currently published targets.
 - Clipboard handling covers plain text. Images, files, HTML-to-Markdown conversion, and rich-text extraction are outside the current scope.

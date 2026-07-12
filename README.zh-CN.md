@@ -34,15 +34,15 @@ AI 回复 · 研究笔记 · 代码解释 · 任何值得留下的文本
 
 <br>
 
-[🆕 最新动态](#-最新动态) · [⚡ 安装](#-安装) · [🚀 使用](#-使用) · [✨ 演示](#-演示) · [🧠 命名](#-智能文件名) · [🔧 功能](#-功能) · [📂 结构](#-项目结构) · [⚠ 注意事项](#-注意事项)
+[📣 最新动态](#-最新动态) · [⚡ 安装](#-安装) · [🚀 使用](#-使用) · [✨ 演示](#-演示) · [🧠 命名](#-智能文件名) · [🔧 功能](#-功能) · [📂 结构](#-项目结构) · [📌 注意事项](#-注意事项)
 
-[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**繁體中文**](README.zh-TW.md)
+[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**繁體中文**](README.zh-TW.md) · [**Español**](README.es.md) · [**Deutsch**](README.de.md) · [**日本語**](README.ja.md) · [**Русский**](README.ru.md) · [**Português**](README.pt.md) · [**한국어**](README.ko.md)
 
 </div>
 
 ---
 
-## 🆕 最新动态
+## 📣 最新动态
 
 ### v1.2.0 — clip-md 现已支持三种语言
 
@@ -277,7 +277,7 @@ python -m PyInstaller --onefile --noconsole --collect-data jieba \
 
 ---
 
-## ⚠ 注意事项
+## 📌 注意事项
 
 - 当前发布目标为 Windows 和 macOS Apple Silicon。
 - 剪贴板处理覆盖纯文本。图片、文件、HTML 转 Markdown 和富文本提取暂不在当前范围内。

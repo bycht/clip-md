@@ -34,15 +34,15 @@ AI 回覆 · 研究筆記 · 程式碼說明 · 任何值得留下的文字
 
 <br>
 
-[🆕 最新消息](#-最新消息) · [⚡ 安裝](#-安裝) · [🚀 使用方式](#-使用方式) · [✨ 示範](#-示範) · [🧠 智慧檔名](#-智慧檔名) · [🔧 功能](#-功能) · [📂 專案結構](#-專案結構) · [⚠ 注意事項](#-注意事項)
+[📣 最新消息](#-最新消息) · [⚡ 安裝](#-安裝) · [🚀 使用方式](#-使用方式) · [✨ 示範](#-示範) · [🧠 智慧檔名](#-智慧檔名) · [🔧 功能](#-功能) · [📂 專案結構](#-專案結構) · [📌 注意事項](#-注意事項)
 
-[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**繁體中文**](README.zh-TW.md)
+[**English**](README.md) · [**简体中文**](README.zh-CN.md) · [**繁體中文**](README.zh-TW.md) · [**Español**](README.es.md) · [**Deutsch**](README.de.md) · [**日本語**](README.ja.md) · [**Русский**](README.ru.md) · [**Português**](README.pt.md) · [**한국어**](README.ko.md)
 
 </div>
 
 ---
 
-## 🆕 最新消息
+## 📣 最新消息
 
 ### v1.2.0 — clip-md 現已支援三種語言
 
@@ -277,7 +277,7 @@ python -m PyInstaller --onefile --noconsole --collect-data jieba \
 
 ---
 
-## ⚠ 注意事項
+## 📌 注意事項
 
 - 目前發布的目標為 Windows 與 macOS Apple Silicon。
 - 剪貼簿處理涵蓋純文字。目前不支援圖片、檔案、HTML 轉 Markdown 與富文字擷取。
