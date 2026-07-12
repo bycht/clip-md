@@ -87,7 +87,7 @@ After downloading the macOS build, open Terminal in the download folder, grant t
 > The current macOS release file is ad-hoc signed, has not been notarized, and omits some project-owned icon and translation assets. Run from source when you need the complete repository assets.
 
 <details>
-<summary><b>🛠️ Run from source</b></summary>
+<summary><b>🛠 Run from source</b></summary>
 
 <br>
 

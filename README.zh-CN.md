@@ -87,7 +87,7 @@ clip-md 会在剪贴板层监听非空纯文本，因此可跨浏览器、AI 助
 > 当前 macOS Release 文件采用 ad-hoc 签名，尚未经过公证，并缺少部分项目自有图标和翻译资源。如需完整的仓库资源，请从源码运行。
 
 <details>
-<summary><b>🛠️ 从源码运行</b></summary>
+<summary><b>🛠 从源码运行</b></summary>
 
 <br>
 

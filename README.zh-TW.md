@@ -87,7 +87,7 @@ clip-md 會在剪貼簿層級監聽非空白純文字，因此可跨瀏覽器、
 > 目前的 macOS Release 檔案採用 ad-hoc 簽章，尚未通過 Apple 公證，並缺少部分專案自有圖示與翻譯資源。若需要完整的儲存庫資源，請從原始碼執行。
 
 <details>
-<summary><b>🛠️ 從原始碼執行</b></summary>
+<summary><b>🛠 從原始碼執行</b></summary>
 
 <br>
 
