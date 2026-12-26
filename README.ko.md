@@ -4,10 +4,10 @@
 
 ### *중요한 내용을 복사하고, 한 번의 클릭으로 Markdown으로 저장하세요.*
 
-[![Release](https://img.shields.io/github/v/release/okht/clip-md)](https://github.com/okht/clip-md/releases/latest)
-[![Build & Release](https://github.com/okht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/okht/clip-md/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/bycht/clip-md)](https://github.com/bycht/clip-md/releases/latest)
+[![Build & Release](https://github.com/bycht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/bycht/clip-md/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/okht/clip-md?style=social)](https://github.com/okht/clip-md)
+[![Stars](https://img.shields.io/github/stars/bycht/clip-md?style=social)](https://github.com/bycht/clip-md)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Windows](https://img.shields.io/badge/Windows-supported-7C3AED?logo=windows&logoColor=white)](#-설치)
@@ -52,7 +52,7 @@ English · 简体中文 · 繁體中文
 - 트레이 메뉴에서 언어를 바꾸며, 재시작 후 적용됩니다.
 - GitHub Actions에서 Windows와 macOS용 독립 실행형 빌드를 배포합니다.
 
-[최신 릴리스](https://github.com/okht/clip-md/releases/latest)를 확인하세요.
+[최신 릴리스](https://github.com/bycht/clip-md/releases/latest)를 확인하세요.
 
 ---
 
@@ -77,8 +77,8 @@ HTML 변환, 이미지 추출, 클라우드 처리 없이 원본 클립보드 �
 
 | 플랫폼 | 다운로드 | 첫 실행 |
 |--------|----------|---------|
-| Windows x86-64 | [**Windows 다운로드**](https://github.com/okht/clip-md/releases/latest) | Windows 실행 파일을 다운로드하고 더블 클릭하세요. SmartScreen에서 서명되지 않은 앱 경고를 표시할 수 있습니다 |
-| macOS Apple Silicon | [**macOS 다운로드**](https://github.com/okht/clip-md/releases/latest) | macOS 바이너리를 다운로드하고 실행 권한을 부여하세요. Gatekeeper에서 경고하거나 실행을 차단할 수 있습니다 |
+| Windows x86-64 | [**Windows 다운로드**](https://github.com/bycht/clip-md/releases/latest) | Windows 실행 파일을 다운로드하고 더블 클릭하세요. SmartScreen에서 서명되지 않은 앱 경고를 표시할 수 있습니다 |
+| macOS Apple Silicon | [**macOS 다운로드**](https://github.com/bycht/clip-md/releases/latest) | macOS 바이너리를 다운로드하고 실행 권한을 부여하세요. Gatekeeper에서 경고하거나 실행을 차단할 수 있습니다 |
 
 사전 빌드 파일은 독립 실행형 파일이며 Python이 필요하지 않습니다.
 
@@ -94,7 +94,7 @@ macOS 빌드를 다운로드한 뒤 다운로드 폴더에서 터미널을 열�
 현재 저장소를 복제하세요.
 
 ```bash
-git clone https://github.com/okht/clip-md.git
+git clone https://github.com/bycht/clip-md.git
 cd clip-md
 ```
 
@@ -292,12 +292,12 @@ python -m PyInstaller --onefile --noconsole --collect-data jieba \
 
 | 버전 | 날짜 | 주요 내용 |
 |------|------|-----------|
-| [v1.2.0](https://github.com/okht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | English, 중국어 간체, 중국어 번체, 시스템 언어 감지, 트레이 언어 전환 |
-| [v1.1.0](https://github.com/okht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | macOS 플랫폼 계층과 두 플랫폼용 릴리스 워크플로 |
-| [v1.0.1](https://github.com/okht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | 스마트 키워드 파일 이름, 노이즈 제거, 정리, 중복 처리 |
-| [v1.0.0](https://github.com/okht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | 클립보드 감지, 커서 옆 말풍선, 트레이 메뉴, 전역 단축키 |
+| [v1.2.0](https://github.com/bycht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | English, 중국어 간체, 중국어 번체, 시스템 언어 감지, 트레이 언어 전환 |
+| [v1.1.0](https://github.com/bycht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | macOS 플랫폼 계층과 두 플랫폼용 릴리스 워크플로 |
+| [v1.0.1](https://github.com/bycht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | 스마트 키워드 파일 이름, 노이즈 제거, 정리, 중복 처리 |
+| [v1.0.0](https://github.com/bycht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | 클립보드 감지, 커서 옆 말풍선, 트레이 메뉴, 전역 단축키 |
 
-배포된 모든 빌드는 [Releases 페이지](https://github.com/okht/clip-md/releases)에서 확인할 수 있습니다.
+배포된 모든 빌드는 [Releases 페이지](https://github.com/bycht/clip-md/releases)에서 확인할 수 있습니다.
 
 ---
 
@@ -307,6 +307,6 @@ python -m PyInstaller --onefile --noconsole --collect-data jieba \
 
 <br>
 
-**MIT License** © [okht](https://github.com/okht)
+**MIT License** © [bycht](https://github.com/bycht)
 
 </div>

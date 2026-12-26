@@ -4,10 +4,10 @@
 
 ### *Копируйте важное. Сохраняйте в Markdown одним щелчком.*
 
-[![Релиз](https://img.shields.io/github/v/release/okht/clip-md)](https://github.com/okht/clip-md/releases/latest)
-[![Сборка и выпуск](https://github.com/okht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/okht/clip-md/actions/workflows/release.yml)
+[![Релиз](https://img.shields.io/github/v/release/bycht/clip-md)](https://github.com/bycht/clip-md/releases/latest)
+[![Сборка и выпуск](https://github.com/bycht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/bycht/clip-md/actions/workflows/release.yml)
 [![Лицензия: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Звёзды](https://img.shields.io/github/stars/okht/clip-md?style=social)](https://github.com/okht/clip-md)
+[![Звёзды](https://img.shields.io/github/stars/bycht/clip-md?style=social)](https://github.com/bycht/clip-md)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Windows](https://img.shields.io/badge/Windows-supported-7C3AED?logo=windows&logoColor=white)](#-установка)
@@ -52,7 +52,7 @@ English · 简体中文 · 繁體中文
 - Позволяет сменить язык через меню в области уведомлений и применяет его после перезапуска.
 - Публикует автономные сборки для Windows и macOS с помощью GitHub Actions.
 
-Откройте [последний релиз](https://github.com/okht/clip-md/releases/latest).
+Откройте [последний релиз](https://github.com/bycht/clip-md/releases/latest).
 
 ---
 
@@ -77,8 +77,8 @@ clip-md отслеживает непустой обычный текст на �
 
 | Платформа | Скачать | Первый запуск |
 |-----------|---------|----------------|
-| Windows x86-64 | [**Скачать для Windows**](https://github.com/okht/clip-md/releases/latest) | Скачайте исполняемый файл Windows и откройте его двойным щелчком; SmartScreen может показать предупреждение о неподписанном приложении |
-| macOS Apple Silicon | [**Скачать для macOS**](https://github.com/okht/clip-md/releases/latest) | Скачайте бинарный файл macOS и разрешите его выполнение; Gatekeeper может показать предупреждение или заблокировать запуск |
+| Windows x86-64 | [**Скачать для Windows**](https://github.com/bycht/clip-md/releases/latest) | Скачайте исполняемый файл Windows и откройте его двойным щелчком; SmartScreen может показать предупреждение о неподписанном приложении |
+| macOS Apple Silicon | [**Скачать для macOS**](https://github.com/bycht/clip-md/releases/latest) | Скачайте бинарный файл macOS и разрешите его выполнение; Gatekeeper может показать предупреждение или заблокировать запуск |
 
 Готовые файлы представляют собой автономные исполняемые программы и не требуют установки Python.
 
@@ -94,7 +94,7 @@ clip-md отслеживает непустой обычный текст на �
 Клонируйте текущий репозиторий:
 
 ```bash
-git clone https://github.com/okht/clip-md.git
+git clone https://github.com/bycht/clip-md.git
 cd clip-md
 ```
 
@@ -292,12 +292,12 @@ python -m PyInstaller --onefile --noconsole --collect-data jieba \
 
 | Версия | Дата | Основные изменения |
 |--------|------|--------------------|
-| [v1.2.0](https://github.com/okht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | English, упрощённый китайский, традиционный китайский, определение языка системы, выбор языка в области уведомлений |
-| [v1.1.0](https://github.com/okht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | Слой платформы macOS и процесс выпуска для двух платформ |
-| [v1.0.1](https://github.com/okht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | Умные имена на основе ключевых слов, удаление шума, очистка и обработка совпадающих имён |
-| [v1.0.0](https://github.com/okht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | Отслеживание буфера обмена, пузырёк рядом с курсором, меню в области уведомлений и глобальная горячая клавиша |
+| [v1.2.0](https://github.com/bycht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | English, упрощённый китайский, традиционный китайский, определение языка системы, выбор языка в области уведомлений |
+| [v1.1.0](https://github.com/bycht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | Слой платформы macOS и процесс выпуска для двух платформ |
+| [v1.0.1](https://github.com/bycht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | Умные имена на основе ключевых слов, удаление шума, очистка и обработка совпадающих имён |
+| [v1.0.0](https://github.com/bycht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | Отслеживание буфера обмена, пузырёк рядом с курсором, меню в области уведомлений и глобальная горячая клавиша |
 
-Все опубликованные сборки доступны на [странице релизов](https://github.com/okht/clip-md/releases).
+Все опубликованные сборки доступны на [странице релизов](https://github.com/bycht/clip-md/releases).
 
 ---
 
@@ -307,6 +307,6 @@ python -m PyInstaller --onefile --noconsole --collect-data jieba \
 
 <br>
 
-**Лицензия MIT** © [okht](https://github.com/okht)
+**Лицензия MIT** © [bycht](https://github.com/bycht)
 
 </div>

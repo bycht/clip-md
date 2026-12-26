@@ -4,10 +4,10 @@
 
 ### *Copie o que importa. Salve como Markdown com um único clique.*
 
-[![Release](https://img.shields.io/github/v/release/okht/clip-md)](https://github.com/okht/clip-md/releases/latest)
-[![Build & Release](https://github.com/okht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/okht/clip-md/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/bycht/clip-md)](https://github.com/bycht/clip-md/releases/latest)
+[![Build & Release](https://github.com/bycht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/bycht/clip-md/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/okht/clip-md?style=social)](https://github.com/okht/clip-md)
+[![Stars](https://img.shields.io/github/stars/bycht/clip-md?style=social)](https://github.com/bycht/clip-md)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Windows](https://img.shields.io/badge/Windows-supported-7C3AED?logo=windows&logoColor=white)](#-instalação)
@@ -52,7 +52,7 @@ English · 简体中文 · 繁體中文
 - Permite trocar o idioma pelo menu da bandeja e aplica a mudança após reiniciar.
 - Publica versões independentes para Windows e macOS por meio do GitHub Actions.
 
-Veja a [versão mais recente](https://github.com/okht/clip-md/releases/latest).
+Veja a [versão mais recente](https://github.com/bycht/clip-md/releases/latest).
 
 ---
 
@@ -77,8 +77,8 @@ Baixe a versão independente mais recente:
 
 | Plataforma | Baixar | Primeira execução |
 |------------|----------|-------------------|
-| Windows x86-64 | [**Baixar para Windows**](https://github.com/okht/clip-md/releases/latest) | Baixe o executável do Windows e clique duas vezes nele; o SmartScreen pode exibir um aviso de aplicativo não assinado |
-| macOS Apple Silicon | [**Baixar para macOS**](https://github.com/okht/clip-md/releases/latest) | Baixe o binário do macOS e conceda permissão de execução; o Gatekeeper pode avisar ou bloquear o arquivo |
+| Windows x86-64 | [**Baixar para Windows**](https://github.com/bycht/clip-md/releases/latest) | Baixe o executável do Windows e clique duas vezes nele; o SmartScreen pode exibir um aviso de aplicativo não assinado |
+| macOS Apple Silicon | [**Baixar para macOS**](https://github.com/bycht/clip-md/releases/latest) | Baixe o binário do macOS e conceda permissão de execução; o Gatekeeper pode avisar ou bloquear o arquivo |
 
 Os arquivos pré-compilados são executáveis independentes e não exigem Python.
 
@@ -94,7 +94,7 @@ Depois de baixar a versão para macOS, abra o Terminal na pasta de downloads, co
 Clone o repositório atual:
 
 ```bash
-git clone https://github.com/okht/clip-md.git
+git clone https://github.com/bycht/clip-md.git
 cd clip-md
 ```
 
@@ -292,12 +292,12 @@ O resultado da compilação é gravado em `dist/`. Envios com tags acionam o flu
 
 | Versão | Data | Destaques |
 |--------|------|-----------|
-| [v1.2.0](https://github.com/okht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | Inglês, chinês simplificado, chinês tradicional, detecção do idioma do sistema e seletor de idioma na bandeja |
-| [v1.1.0](https://github.com/okht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | Camada de plataforma para macOS e fluxo de publicação para duas plataformas |
-| [v1.0.1](https://github.com/okht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | Nomes inteligentes por palavras-chave, remoção de ruído, normalização e tratamento de duplicatas |
-| [v1.0.0](https://github.com/okht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | Monitoramento da área de transferência, bolha ao lado do cursor, menu da bandeja e atalho global |
+| [v1.2.0](https://github.com/bycht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | Inglês, chinês simplificado, chinês tradicional, detecção do idioma do sistema e seletor de idioma na bandeja |
+| [v1.1.0](https://github.com/bycht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | Camada de plataforma para macOS e fluxo de publicação para duas plataformas |
+| [v1.0.1](https://github.com/bycht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | Nomes inteligentes por palavras-chave, remoção de ruído, normalização e tratamento de duplicatas |
+| [v1.0.0](https://github.com/bycht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | Monitoramento da área de transferência, bolha ao lado do cursor, menu da bandeja e atalho global |
 
-Veja todas as versões publicadas na [página de versões](https://github.com/okht/clip-md/releases).
+Veja todas as versões publicadas na [página de versões](https://github.com/bycht/clip-md/releases).
 
 ---
 
@@ -307,6 +307,6 @@ Veja todas as versões publicadas na [página de versões](https://github.com/ok
 
 <br>
 
-**Licença MIT** © [okht](https://github.com/okht)
+**Licença MIT** © [bycht](https://github.com/bycht)
 
 </div>

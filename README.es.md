@@ -4,10 +4,10 @@
 
 ### *Copia lo que importa. Guárdalo como Markdown con un solo clic.*
 
-[![Release](https://img.shields.io/github/v/release/okht/clip-md)](https://github.com/okht/clip-md/releases/latest)
-[![Build & Release](https://github.com/okht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/okht/clip-md/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/bycht/clip-md)](https://github.com/bycht/clip-md/releases/latest)
+[![Build & Release](https://github.com/bycht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/bycht/clip-md/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/okht/clip-md?style=social)](https://github.com/okht/clip-md)
+[![Stars](https://img.shields.io/github/stars/bycht/clip-md?style=social)](https://github.com/bycht/clip-md)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Windows](https://img.shields.io/badge/Windows-supported-7C3AED?logo=windows&logoColor=white)](#-instalación)
@@ -52,7 +52,7 @@ English · 简体中文 · 繁體中文
 - Permite cambiar el idioma desde el menú de la bandeja y aplica el cambio después de reiniciar.
 - Publica versiones independientes para Windows y macOS mediante GitHub Actions.
 
-Consulta la [versión más reciente](https://github.com/okht/clip-md/releases/latest).
+Consulta la [versión más reciente](https://github.com/bycht/clip-md/releases/latest).
 
 ---
 
@@ -77,8 +77,8 @@ Descarga la última versión independiente:
 
 | Plataforma | Descarga | Primer inicio |
 |------------|----------|---------------|
-| Windows x86-64 | [**Descarga para Windows**](https://github.com/okht/clip-md/releases/latest) | Descarga el ejecutable de Windows y haz doble clic; SmartScreen puede mostrar una advertencia de aplicación sin firmar |
-| macOS Apple Silicon | [**Descarga para macOS**](https://github.com/okht/clip-md/releases/latest) | Descarga el binario de macOS y concede permiso de ejecución; Gatekeeper puede mostrar una advertencia o bloquearlo |
+| Windows x86-64 | [**Descarga para Windows**](https://github.com/bycht/clip-md/releases/latest) | Descarga el ejecutable de Windows y haz doble clic; SmartScreen puede mostrar una advertencia de aplicación sin firmar |
+| macOS Apple Silicon | [**Descarga para macOS**](https://github.com/bycht/clip-md/releases/latest) | Descarga el binario de macOS y concede permiso de ejecución; Gatekeeper puede mostrar una advertencia o bloquearlo |
 
 Los archivos precompilados son ejecutables independientes y no requieren Python.
 
@@ -94,7 +94,7 @@ Después de descargar la versión para macOS, abre Terminal en la carpeta de des
 Clona el repositorio actual:
 
 ```bash
-git clone https://github.com/okht/clip-md.git
+git clone https://github.com/bycht/clip-md.git
 cd clip-md
 ```
 
@@ -292,12 +292,12 @@ El resultado de la compilación se escribe en `dist/`. Los envíos con etiquetas
 
 | Versión | Fecha | Aspectos destacados |
 |---------|-------|---------------------|
-| [v1.2.0](https://github.com/okht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | Inglés, chino simplificado, chino tradicional, detección del idioma del sistema y selector de idioma en la bandeja |
-| [v1.1.0](https://github.com/okht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | Capa de plataforma para macOS y flujo de publicación para dos plataformas |
-| [v1.0.1](https://github.com/okht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | Nombres inteligentes por palabras clave, eliminación de ruido, normalización y gestión de duplicados |
-| [v1.0.0](https://github.com/okht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | Supervisión del portapapeles, burbuja junto al cursor, menú de la bandeja y atajo global |
+| [v1.2.0](https://github.com/bycht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | Inglés, chino simplificado, chino tradicional, detección del idioma del sistema y selector de idioma en la bandeja |
+| [v1.1.0](https://github.com/bycht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | Capa de plataforma para macOS y flujo de publicación para dos plataformas |
+| [v1.0.1](https://github.com/bycht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | Nombres inteligentes por palabras clave, eliminación de ruido, normalización y gestión de duplicados |
+| [v1.0.0](https://github.com/bycht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | Supervisión del portapapeles, burbuja junto al cursor, menú de la bandeja y atajo global |
 
-Consulta todas las versiones publicadas en la [página de versiones](https://github.com/okht/clip-md/releases).
+Consulta todas las versiones publicadas en la [página de versiones](https://github.com/bycht/clip-md/releases).
 
 ---
 
@@ -307,6 +307,6 @@ Consulta todas las versiones publicadas en la [página de versiones](https://git
 
 <br>
 
-**Licencia MIT** © [okht](https://github.com/okht)
+**Licencia MIT** © [bycht](https://github.com/bycht)
 
 </div>

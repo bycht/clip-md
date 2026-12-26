@@ -4,10 +4,10 @@
 
 ### *複製值得留下的內容，一鍵儲存為 Markdown。*
 
-[![Release](https://img.shields.io/github/v/release/okht/clip-md)](https://github.com/okht/clip-md/releases/latest)
-[![Build & Release](https://github.com/okht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/okht/clip-md/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/bycht/clip-md)](https://github.com/bycht/clip-md/releases/latest)
+[![Build & Release](https://github.com/bycht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/bycht/clip-md/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/okht/clip-md?style=social)](https://github.com/okht/clip-md)
+[![Stars](https://img.shields.io/github/stars/bycht/clip-md?style=social)](https://github.com/bycht/clip-md)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Windows](https://img.shields.io/badge/Windows-supported-7C3AED?logo=windows&logoColor=white)](#-安裝)
@@ -52,7 +52,7 @@ English · 简体中文 · 繁體中文
 - 可從系統匣選單切換語言，重新啟動後生效。
 - 透過 GitHub Actions 發布獨立的 Windows 與 macOS 版本。
 
-查看[最新版本](https://github.com/okht/clip-md/releases/latest)。
+查看[最新版本](https://github.com/bycht/clip-md/releases/latest)。
 
 ---
 
@@ -77,8 +77,8 @@ clip-md 會在剪貼簿層級監聽非空白純文字，因此可跨瀏覽器、
 
 | 平台 | 下載 | 首次啟動 |
 |------|------|----------|
-| Windows x86-64 | [**下載 Windows 版本**](https://github.com/okht/clip-md/releases/latest) | 下載 Windows 執行檔後按兩下執行；SmartScreen 可能顯示未簽章應用程式警告 |
-| macOS Apple Silicon | [**下載 macOS 版本**](https://github.com/okht/clip-md/releases/latest) | 下載 macOS 二進位檔並授予執行權限；Gatekeeper 可能提示或阻擋執行 |
+| Windows x86-64 | [**下載 Windows 版本**](https://github.com/bycht/clip-md/releases/latest) | 下載 Windows 執行檔後按兩下執行；SmartScreen 可能顯示未簽章應用程式警告 |
+| macOS Apple Silicon | [**下載 macOS 版本**](https://github.com/bycht/clip-md/releases/latest) | 下載 macOS 二進位檔並授予執行權限；Gatekeeper 可能提示或阻擋執行 |
 
 預先編譯版本為獨立執行檔，無需安裝 Python。
 
@@ -94,7 +94,7 @@ clip-md 會在剪貼簿層級監聽非空白純文字，因此可跨瀏覽器、
 複製目前的儲存庫：
 
 ```bash
-git clone https://github.com/okht/clip-md.git
+git clone https://github.com/bycht/clip-md.git
 cd clip-md
 ```
 
@@ -292,12 +292,12 @@ python -m PyInstaller --onefile --noconsole --collect-data jieba \
 
 | 版本 | 日期 | 重點 |
 |------|------|------|
-| [v1.2.0](https://github.com/okht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | 英文、簡體中文、繁體中文、系統語言偵測、系統匣語言切換 |
-| [v1.1.0](https://github.com/okht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | macOS 平台層與雙平台發布工作流程 |
-| [v1.0.1](https://github.com/okht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | 智慧關鍵字檔名、去除雜訊、字元清理、重複檔名處理 |
-| [v1.0.0](https://github.com/okht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | 剪貼簿監聽、游標旁氣泡、系統匣選單、全域快捷鍵 |
+| [v1.2.0](https://github.com/bycht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | 英文、簡體中文、繁體中文、系統語言偵測、系統匣語言切換 |
+| [v1.1.0](https://github.com/bycht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | macOS 平台層與雙平台發布工作流程 |
+| [v1.0.1](https://github.com/bycht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | 智慧關鍵字檔名、去除雜訊、字元清理、重複檔名處理 |
+| [v1.0.0](https://github.com/bycht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | 剪貼簿監聽、游標旁氣泡、系統匣選單、全域快捷鍵 |
 
-在 [Releases 頁面](https://github.com/okht/clip-md/releases)查看所有已發布的版本。
+在 [Releases 頁面](https://github.com/bycht/clip-md/releases)查看所有已發布的版本。
 
 ---
 
@@ -307,6 +307,6 @@ python -m PyInstaller --onefile --noconsole --collect-data jieba \
 
 <br>
 
-**MIT License** © [okht](https://github.com/okht)
+**MIT License** © [bycht](https://github.com/bycht)
 
 </div>

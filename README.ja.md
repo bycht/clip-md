@@ -4,10 +4,10 @@
 
 ### *大切なものをコピー。ワンクリックでMarkdownとして保存。*
 
-[![Release](https://img.shields.io/github/v/release/okht/clip-md)](https://github.com/okht/clip-md/releases/latest)
-[![Build & Release](https://github.com/okht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/okht/clip-md/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/bycht/clip-md)](https://github.com/bycht/clip-md/releases/latest)
+[![Build & Release](https://github.com/bycht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/bycht/clip-md/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/okht/clip-md?style=social)](https://github.com/okht/clip-md)
+[![Stars](https://img.shields.io/github/stars/bycht/clip-md?style=social)](https://github.com/bycht/clip-md)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Windows](https://img.shields.io/badge/Windows-supported-7C3AED?logo=windows&logoColor=white)](#-インストール)
@@ -52,7 +52,7 @@ English · 简体中文 · 繁體中文
 - トレイメニューから言語を切り替え、再起動後に反映します。
 - GitHub ActionsからWindows版とmacOS版のスタンドアロンビルドを公開します。
 
-[最新リリース](https://github.com/okht/clip-md/releases/latest)をご覧ください。
+[最新リリース](https://github.com/bycht/clip-md/releases/latest)をご覧ください。
 
 ---
 
@@ -77,8 +77,8 @@ clip-mdはクリップボード上の空ではないプレーンテキストを�
 
 | プラットフォーム | ダウンロード | 初回起動 |
 |------------------|--------------|----------|
-| Windows x86-64 | [**Windows版をダウンロード**](https://github.com/okht/clip-md/releases/latest) | Windows実行ファイルをダウンロードしてダブルクリックします。SmartScreenに未署名アプリの警告が表示される場合があります |
-| macOS Apple Silicon | [**macOS版をダウンロード**](https://github.com/okht/clip-md/releases/latest) | macOSバイナリをダウンロードし、実行権限を付与します。Gatekeeperが警告またはブロックする場合があります |
+| Windows x86-64 | [**Windows版をダウンロード**](https://github.com/bycht/clip-md/releases/latest) | Windows実行ファイルをダウンロードしてダブルクリックします。SmartScreenに未署名アプリの警告が表示される場合があります |
+| macOS Apple Silicon | [**macOS版をダウンロード**](https://github.com/bycht/clip-md/releases/latest) | macOSバイナリをダウンロードし、実行権限を付与します。Gatekeeperが警告またはブロックする場合があります |
 
 ビルド済みファイルはスタンドアロン実行ファイルで、Pythonは不要です。
 
@@ -94,7 +94,7 @@ macOS版をダウンロードしたら、ダウンロードフォルダーでタ
 現在のリポジトリをクローンします。
 
 ```bash
-git clone https://github.com/okht/clip-md.git
+git clone https://github.com/bycht/clip-md.git
 cd clip-md
 ```
 
@@ -292,12 +292,12 @@ python -m PyInstaller --onefile --noconsole --collect-data jieba \
 
 | バージョン | 日付 | 主な内容 |
 |------------|------|----------|
-| [v1.2.0](https://github.com/okht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | English、簡体字中国語、繁体字中国語、システム言語の検出、トレイの言語切り替え |
-| [v1.1.0](https://github.com/okht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | macOSプラットフォーム層と2プラットフォーム向けリリースワークフロー |
-| [v1.0.1](https://github.com/okht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | スマートなキーワードファイル名、ノイズ除去、整形、重複処理 |
-| [v1.0.0](https://github.com/okht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | クリップボード監視、カーソルそばのバブル、トレイメニュー、グローバルホットキー |
+| [v1.2.0](https://github.com/bycht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | English、簡体字中国語、繁体字中国語、システム言語の検出、トレイの言語切り替え |
+| [v1.1.0](https://github.com/bycht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | macOSプラットフォーム層と2プラットフォーム向けリリースワークフロー |
+| [v1.0.1](https://github.com/bycht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | スマートなキーワードファイル名、ノイズ除去、整形、重複処理 |
+| [v1.0.0](https://github.com/bycht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | クリップボード監視、カーソルそばのバブル、トレイメニュー、グローバルホットキー |
 
-公開済みの全ビルドは[Releasesページ](https://github.com/okht/clip-md/releases)で確認できます。
+公開済みの全ビルドは[Releasesページ](https://github.com/bycht/clip-md/releases)で確認できます。
 
 ---
 
@@ -307,6 +307,6 @@ python -m PyInstaller --onefile --noconsole --collect-data jieba \
 
 <br>
 
-**MIT License** © [okht](https://github.com/okht)
+**MIT License** © [bycht](https://github.com/bycht)
 
 </div>

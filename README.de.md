@@ -4,10 +4,10 @@
 
 ### *Kopiere, was zählt. Speichere es mit einem Klick als Markdown.*
 
-[![Release](https://img.shields.io/github/v/release/okht/clip-md)](https://github.com/okht/clip-md/releases/latest)
-[![Build & Release](https://github.com/okht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/okht/clip-md/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/bycht/clip-md)](https://github.com/bycht/clip-md/releases/latest)
+[![Build & Release](https://github.com/bycht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/bycht/clip-md/actions/workflows/release.yml)
 [![Lizenz: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Sterne](https://img.shields.io/github/stars/okht/clip-md?style=social)](https://github.com/okht/clip-md)
+[![Sterne](https://img.shields.io/github/stars/bycht/clip-md?style=social)](https://github.com/bycht/clip-md)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Windows](https://img.shields.io/badge/Windows-supported-7C3AED?logo=windows&logoColor=white)](#-installation)
@@ -52,7 +52,7 @@ English · 简体中文 · 繁體中文
 - Die Sprache lässt sich im Taskleistenmenü wechseln und wird nach einem Neustart angewendet.
 - Veröffentlicht eigenständige Builds für Windows und macOS über GitHub Actions.
 
-Sieh dir die [neueste Version](https://github.com/okht/clip-md/releases/latest) an.
+Sieh dir die [neueste Version](https://github.com/bycht/clip-md/releases/latest) an.
 
 ---
 
@@ -77,8 +77,8 @@ Lade den neuesten eigenständigen Build herunter:
 
 | Plattform | Download | Erster Start |
 |-----------|----------|--------------|
-| Windows x86-64 | [**Windows herunterladen**](https://github.com/okht/clip-md/releases/latest) | Lade die ausführbare Windows-Datei herunter und öffne sie per Doppelklick; SmartScreen kann vor einer nicht signierten App warnen |
-| macOS Apple Silicon | [**macOS herunterladen**](https://github.com/okht/clip-md/releases/latest) | Lade die macOS-Binärdatei herunter und erteile die Ausführungsberechtigung; Gatekeeper kann eine Warnung anzeigen oder den Start blockieren |
+| Windows x86-64 | [**Windows herunterladen**](https://github.com/bycht/clip-md/releases/latest) | Lade die ausführbare Windows-Datei herunter und öffne sie per Doppelklick; SmartScreen kann vor einer nicht signierten App warnen |
+| macOS Apple Silicon | [**macOS herunterladen**](https://github.com/bycht/clip-md/releases/latest) | Lade die macOS-Binärdatei herunter und erteile die Ausführungsberechtigung; Gatekeeper kann eine Warnung anzeigen oder den Start blockieren |
 
 Die vorkompilierten Dateien sind eigenständige Programme und benötigen kein Python.
 
@@ -94,7 +94,7 @@ Die vorkompilierten Dateien sind eigenständige Programme und benötigen kein Py
 Klone das aktuelle Repository:
 
 ```bash
-git clone https://github.com/okht/clip-md.git
+git clone https://github.com/bycht/clip-md.git
 cd clip-md
 ```
 
@@ -292,12 +292,12 @@ Die Build-Ausgabe wird in `dist/` geschrieben. Pushes mit Versions-Tags lösen d
 
 | Version | Datum | Wichtigste Neuerungen |
 |---------|-------|-----------------------|
-| [v1.2.0](https://github.com/okht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | English, vereinfachtes Chinesisch, traditionelles Chinesisch, Erkennung der Systemsprache, Sprachwechsel im Taskleistenmenü |
-| [v1.1.0](https://github.com/okht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | macOS-Plattformschicht und Release-Workflow für zwei Plattformen |
-| [v1.0.1](https://github.com/okht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | Intelligente Schlüsselwort-Dateinamen, Rauschfilterung, Bereinigung und Behandlung doppelter Namen |
-| [v1.0.0](https://github.com/okht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | Zwischenablageüberwachung, Blase neben dem Mauszeiger, Taskleistenmenü und globales Tastenkürzel |
+| [v1.2.0](https://github.com/bycht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | English, vereinfachtes Chinesisch, traditionelles Chinesisch, Erkennung der Systemsprache, Sprachwechsel im Taskleistenmenü |
+| [v1.1.0](https://github.com/bycht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | macOS-Plattformschicht und Release-Workflow für zwei Plattformen |
+| [v1.0.1](https://github.com/bycht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | Intelligente Schlüsselwort-Dateinamen, Rauschfilterung, Bereinigung und Behandlung doppelter Namen |
+| [v1.0.0](https://github.com/bycht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | Zwischenablageüberwachung, Blase neben dem Mauszeiger, Taskleistenmenü und globales Tastenkürzel |
 
-Alle veröffentlichten Builds findest du auf der [Releases-Seite](https://github.com/okht/clip-md/releases).
+Alle veröffentlichten Builds findest du auf der [Releases-Seite](https://github.com/bycht/clip-md/releases).
 
 ---
 
@@ -307,6 +307,6 @@ Alle veröffentlichten Builds findest du auf der [Releases-Seite](https://github
 
 <br>
 
-**MIT-Lizenz** © [okht](https://github.com/okht)
+**MIT-Lizenz** © [bycht](https://github.com/bycht)
 
 </div>

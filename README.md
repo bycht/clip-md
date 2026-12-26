@@ -4,10 +4,10 @@
 
 ### *Copy what matters. Save it as Markdown in one click.*
 
-[![Release](https://img.shields.io/github/v/release/okht/clip-md)](https://github.com/okht/clip-md/releases/latest)
-[![Build & Release](https://github.com/okht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/okht/clip-md/actions/workflows/release.yml)
+[![Release](https://img.shields.io/github/v/release/bycht/clip-md)](https://github.com/bycht/clip-md/releases/latest)
+[![Build & Release](https://github.com/bycht/clip-md/actions/workflows/release.yml/badge.svg)](https://github.com/bycht/clip-md/actions/workflows/release.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/okht/clip-md?style=social)](https://github.com/okht/clip-md)
+[![Stars](https://img.shields.io/github/stars/bycht/clip-md?style=social)](https://github.com/bycht/clip-md)
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org)
 [![Windows](https://img.shields.io/badge/Windows-supported-7C3AED?logo=windows&logoColor=white)](#-install)
@@ -52,7 +52,7 @@ English · 简体中文 · 繁體中文
 - Switches language from the tray menu and applies it after restart.
 - Publishes standalone Windows and macOS builds from GitHub Actions.
 
-See the [latest release](https://github.com/okht/clip-md/releases/latest).
+See the [latest release](https://github.com/bycht/clip-md/releases/latest).
 
 ---
 
@@ -77,8 +77,8 @@ Download the latest standalone build:
 
 | Platform | Download | First launch |
 |----------|----------|--------------|
-| Windows x86-64 | [**Windows download**](https://github.com/okht/clip-md/releases/latest) | Download the Windows executable and double-click it; SmartScreen may show an unsigned-app warning |
-| macOS Apple Silicon | [**macOS download**](https://github.com/okht/clip-md/releases/latest) | Download the macOS binary and grant execute permission; Gatekeeper may warn or block it |
+| Windows x86-64 | [**Windows download**](https://github.com/bycht/clip-md/releases/latest) | Download the Windows executable and double-click it; SmartScreen may show an unsigned-app warning |
+| macOS Apple Silicon | [**macOS download**](https://github.com/bycht/clip-md/releases/latest) | Download the macOS binary and grant execute permission; Gatekeeper may warn or block it |
 
 Pre-built files are standalone executables and do not require Python.
 
@@ -94,7 +94,7 @@ After downloading the macOS build, open Terminal in the download folder, grant t
 Clone the current repository:
 
 ```bash
-git clone https://github.com/okht/clip-md.git
+git clone https://github.com/bycht/clip-md.git
 cd clip-md
 ```
 
@@ -292,12 +292,12 @@ Build output is written to `dist/`. Tagged pushes trigger the repository's Windo
 
 | Version | Date | Highlights |
 |---------|------|------------|
-| [v1.2.0](https://github.com/okht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | English, Simplified Chinese, Traditional Chinese, system-language detection, tray language switcher |
-| [v1.1.0](https://github.com/okht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | macOS platform layer and dual-platform release workflow |
-| [v1.0.1](https://github.com/okht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | Smart keyword filenames, denoising, sanitization, duplicate handling |
-| [v1.0.0](https://github.com/okht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | Clipboard monitoring, mouse-side bubble, tray menu, global hotkey |
+| [v1.2.0](https://github.com/bycht/clip-md/releases/tag/v1.2.0) | 2026-04-07 | English, Simplified Chinese, Traditional Chinese, system-language detection, tray language switcher |
+| [v1.1.0](https://github.com/bycht/clip-md/releases/tag/v1.1.0) | 2026-04-04 | macOS platform layer and dual-platform release workflow |
+| [v1.0.1](https://github.com/bycht/clip-md/releases/tag/v1.0.1) | 2026-04-04 | Smart keyword filenames, denoising, sanitization, duplicate handling |
+| [v1.0.0](https://github.com/bycht/clip-md/releases/tag/v1.0.0) | 2026-04-04 | Clipboard monitoring, mouse-side bubble, tray menu, global hotkey |
 
-See every published build on the [Releases page](https://github.com/okht/clip-md/releases).
+See every published build on the [Releases page](https://github.com/bycht/clip-md/releases).
 
 ---
 
@@ -307,6 +307,6 @@ See every published build on the [Releases page](https://github.com/okht/clip-md
 
 <br>
 
-**MIT License** © [okht](https://github.com/okht)
+**MIT License** © [bycht](https://github.com/bycht)
 
 </div>
